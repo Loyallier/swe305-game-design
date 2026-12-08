@@ -1,0 +1,493 @@
+window.PUBLIC_GUIDE = {
+  "templates": {
+    "physics": {
+      "title": "物理与对象规格",
+      "owner": "B 主责 · C、D、E 填写对象信息",
+      "desc": "先记录统一的 Unity Unit 尺度、对象尺寸、碰撞体、质量、核心局部坐标和物理参数；未实测的值注明「暂定」。",
+      "heads": [
+        "对象 / 参数",
+        "宽高或数值 / 单位",
+        "Collider 形状",
+        "磁力核心局部坐标",
+        "质量 / Body Type",
+        "Layer / 限制",
+        "填写者"
+      ],
+      "rows": [
+        [
+          "Player",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "B"
+        ],
+        [
+          "Sentinel",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "D"
+        ],
+        [
+          "Crate",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "C"
+        ],
+        [
+          "Fixed Anchor",
+          "",
+          "",
+          "",
+          "固定",
+          "",
+          "C"
+        ],
+        [
+          "平台 / 墙 / 轨道",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "C"
+        ],
+        [
+          "Pressure Plate / Elevator",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "C"
+        ],
+        [
+          "全局重力 / 碰撞矩阵",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "B"
+        ],
+        [
+          "移动速度 / 跳跃高度 / 磁力距离",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "B"
+        ]
+      ]
+    },
+    "api": {
+      "title": "公共 C# 函数接口",
+      "owner": "A 主责 · B、C、D 填写",
+      "desc": "定义其他脚本实际需要调用的 C# 函数、属性或事件。函数签名写明参数类型、返回类型；同时说明如何取得对象引用（Inspector、组件查找或事件）。示例只是格式，不是已经定下的函数名。",
+      "heads": [
+        "组件",
+        "C# 签名 / 类型",
+        "用途及调用条件",
+        "引用获取方式",
+        "实现者",
+        "调用者"
+      ],
+      "rows": [
+        [
+          "PlayerHealth（示例）",
+          "void TakeDamage(int amount, Vector2 direction)",
+          "请求扣血和击退；无敌时忽略",
+          "Inspector 引用或约定的组件查找",
+          "B",
+          "D"
+        ],
+        [
+          "MagneticTarget",
+          "",
+          "识别目标 / 核心位置 / 接收外力",
+          "",
+          "B",
+          "C、D"
+        ],
+        [
+          "PlayerController",
+          "",
+          "解除锁定 / 状态恢复",
+          "",
+          "B",
+          "A"
+        ],
+        [
+          "ResetManager",
+          "",
+          "重置请求 / 对象恢复通知",
+          "",
+          "A",
+          "B、C、D"
+        ],
+        [
+          "PressurePlate / Elevator",
+          "",
+          "触发 / 运输 / 恢复",
+          "",
+          "C",
+          "A、D"
+        ],
+        [
+          "GameManager / Progress",
+          "",
+          "流程、收集、死亡统计",
+          "",
+          "D",
+          "A、B、C"
+        ],
+        [
+          "SentinelController",
+          "",
+          "外力响应 / 行为状态",
+          "",
+          "D",
+          "B、C"
+        ]
+      ]
+    },
+    "state": {
+      "title": "行为与状态",
+      "owner": "A 主责 · B、C、D 共同填写",
+      "desc": "列出触发条件、由谁执行、执行顺序、对象状态以及保留数据。尤其明确同一 Rigidbody2D 的磁力、自主运动与运输由谁协调。",
+      "heads": [
+        "事件",
+        "触发条件",
+        "执行者",
+        "状态变化 / 顺序",
+        "恢复对象",
+        "保留数据"
+      ],
+      "rows": [
+        [
+          "首次新 CP",
+          "首次进入新检查点",
+          "A / B",
+          "更新复活点；Integrity 与 Energy 回满",
+          "",
+          "星星、死亡次数"
+        ],
+        [
+          "重复 CP",
+          "已访问",
+          "A",
+          "不额外补充",
+          "",
+          ""
+        ],
+        [
+          "双击 R",
+          "",
+          "A",
+          "",
+          "",
+          ""
+        ],
+        [
+          "守卫接触 / 击退",
+          "",
+          "B、D",
+          "",
+          "",
+          ""
+        ],
+        [
+          "坠落 / 无敌期间坠落",
+          "",
+          "A、B",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Integrity 归零",
+          "",
+          "A、B、D",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂停 / 继续",
+          "",
+          "D",
+          "",
+          "",
+          ""
+        ],
+        [
+          "守卫被拉动 / 登离电梯",
+          "",
+          "B、C、D",
+          "",
+          "",
+          ""
+        ],
+        [
+          "箱子或守卫掉入危险区",
+          "",
+          "C、D",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "art": {
+      "title": "美术与表现",
+      "owner": "E 主责 · B、C、D 提供需求",
+      "desc": "先定风格、颜色、PPU、Pivot、Sorting Layer；再逐个对象写明 Sprite 规格、核心位置、动画状态和参数、特效及音效的触发/停止条件。E 制作资源，功能负责人触发。",
+      "heads": [
+        "对象",
+        "尺寸 / PPU / Pivot",
+        "核心位置 / 层级",
+        "动画状态 / 参数名",
+        "效果 / 音效",
+        "触发与停止条件"
+      ],
+      "rows": [
+        [
+          "全局规范",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Player",
+          "",
+          "",
+          "Idle / Move / Jump / Damage / Death",
+          "",
+          ""
+        ],
+        [
+          "磁力",
+          "",
+          "",
+          "",
+          "锁定 / 吸引 / 排斥",
+          ""
+        ],
+        [
+          "Sentinel",
+          "",
+          "",
+          "Patrol / Alert / Airborne",
+          "",
+          ""
+        ],
+        [
+          "Crate / Anchor",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Pressure Plate",
+          "",
+          "",
+          "",
+          "激活状态灯 / 音效",
+          "OFF → ON / ON → OFF"
+        ],
+        [
+          "Elevator",
+          "",
+          "",
+          "",
+          "运动与停止音效",
+          ""
+        ],
+        [
+          "Star / Checkpoint / Exit",
+          "",
+          "",
+          "",
+          "收集 / 激活 / 完成",
+          ""
+        ],
+        [
+          "背景 / UI",
+          "",
+          "",
+          "",
+          "音乐 / 按钮音效",
+          ""
+        ]
+      ]
+    },
+    "ui": {
+      "title": "UI 与数据",
+      "owner": "D 主责 · B 提供玩家数据，E 制作布局",
+      "desc": "对每个界面列出控件名称、数据来源、类型、范围及更新时机；按钮写清点击后执行的函数或行为。E 依据清单绘制 Wireframe。",
+      "heads": [
+        "界面",
+        "控件",
+        "数据来源 / 类型",
+        "范围 / 更新时机",
+        "按钮操作",
+        "负责人"
+      ],
+      "rows": [
+        [
+          "Main Menu",
+          "Start",
+          "",
+          "",
+          "开始新游戏",
+          "D / E"
+        ],
+        [
+          "HUD",
+          "Energy",
+          "B 的当前值与最大值",
+          "0–100% / 变化时",
+          "",
+          "D / B / E"
+        ],
+        [
+          "HUD",
+          "Integrity",
+          "B 的生命值",
+          "0–3 / 变化时",
+          "",
+          "D / B / E"
+        ],
+        [
+          "HUD",
+          "Stars / Deaths",
+          "D 的进度数据",
+          "变化时",
+          "",
+          "D / E"
+        ],
+        [
+          "Pause",
+          "Resume / Main Menu",
+          "",
+          "",
+          "继续 / 返回",
+          "D / E"
+        ],
+        [
+          "Level Complete",
+          "成绩 / Next",
+          "",
+          "",
+          "下一关",
+          "D / E"
+        ],
+        [
+          "Final Results",
+          "全局成绩 / Main Menu",
+          "",
+          "",
+          "返回菜单",
+          "D / E"
+        ]
+      ]
+    },
+    "level": {
+      "title": "关卡配置",
+      "owner": "C 主责 · B、D 提供参数",
+      "desc": "写出关卡制作者在 Inspector 中应配置的参数、类型、单位、默认值及用途；附上连接对象和使用方法。",
+      "heads": [
+        "Prefab / 组件",
+        "Inspector 参数",
+        "类型 / 单位",
+        "默认值",
+        "用途 / 连接方式",
+        "提供者"
+      ],
+      "rows": [
+        [
+          "Terrain",
+          "网格尺寸",
+          "Unity Unit",
+          "1 × 1",
+          "平台与墙体",
+          "C"
+        ],
+        [
+          "Player",
+          "跳跃高度 / 磁力范围",
+          "",
+          "",
+          "实测后更新",
+          "B"
+        ],
+        [
+          "Crate",
+          "轨道方向 / 移动范围",
+          "",
+          "",
+          "",
+          "C"
+        ],
+        [
+          "Pressure Plate",
+          "关联 Elevator",
+          "",
+          "",
+          "拖入对象引用或约定的事件",
+          "C"
+        ],
+        [
+          "Elevator",
+          "起点 / 终点 / 速度 / 初始位置",
+          "",
+          "",
+          "",
+          "C"
+        ],
+        [
+          "Sentinel",
+          "巡逻区间 / 速度 / 检测范围",
+          "",
+          "",
+          "",
+          "D"
+        ],
+        [
+          "Checkpoint",
+          "复活点 / 预设恢复状态",
+          "",
+          "",
+          "",
+          "A"
+        ],
+        [
+          "Star / Exit",
+          "唯一 ID / 下一关",
+          "",
+          "",
+          "",
+          "D"
+        ]
+      ]
+    }
+  },
+  "sharedIntro": "<section><h2>文件归属</h2><p>所有成员可以引用他人的文件，未经负责人同意不得修改、移动或删除。新增文件按功能归属；公共区域由组长维护。</p><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">区域</th><th scope=\"col\">归属</th></tr></thead><tbody><tr><td>Public · A 管理</td><td>项目设置、依赖包、公共接口、关卡模板、共享配置、综合测试场景</td></tr><tr><td>A</td><td>检查点、重置系统、Level 4</td></tr><tr><td>B</td><td>玩家、磁力、Energy、Integrity、Camera、Level 1</td></tr><tr><td>C</td><td>地形、箱子、锚点、压力板、升降梯、危险区域、Level 3</td></tr><tr><td>D</td><td>守卫、游戏管理、进度、UI 逻辑、Level 2</td></tr><tr><td>E</td><td>美术、动画、特效、音频、UI 视觉资源</td></tr></tbody></table></div><p class=\"mini\">Public 是文件所有权概念，可包括 Assets/Shared、Packages、ProjectSettings；不需要把项目设置移动到 Assets。</p></section><section class=\"section\"><h2>统一开发环境</h2><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">项目</th><th scope=\"col\">规定</th></tr></thead><tbody><tr><td>Unity</td><td>2022.3.62f3</td></tr><tr><td>项目 / 平台</td><td>Unity 2D / Windows PC</td></tr><tr><td>控制 / 坐标</td><td>键盘与鼠标 / XY 平面（X 水平、Y 垂直）</td></tr><tr><td>地形尺度</td><td>1 × 1 Unity Unit 网格</td></tr><tr><td>序列化 / Meta</td><td>Force Text / Visible Meta Files</td></tr><tr><td>依赖和全局配置</td><td>使用组长提供的初始工程；公共改动由组长管理</td></tr></tbody></table></div></section>",
+  "designHtml": "<div class=\"rules-grid\"><article class=\"panel\"><h3>游戏目标</h3><p>M-0 是维护机器人，通过四个区域到达 Relay Spire，利用磁力改变自己或环境物体的运动。每关三颗可选星星，不限制通关；死亡次数不限制尝试。</p><p>目标玩家为 15–25 岁、喜欢空间思考与技巧解谜的玩家。通过规则发现、掌握及逐步组合机制形成挑战。</p></article><article class=\"panel\"><h3>操作</h3><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">输入</th><th scope=\"col\">行为</th></tr></thead><tbody><tr><td>A / D</td><td>移动与有限的空中调整</td></tr><tr><td>Space</td><td>稳定着地时跳跃</td></tr><tr><td>Mouse</td><td>360° 瞄准、辅助选择</td></tr><tr><td>左键 / 右键（按住）</td><td>吸引 / 排斥</td></tr><tr><td>快速双击 R</td><td>手动重置</td></tr></tbody></table></div></article></div><section class=\"section\"><h2>核心规则</h2><article class=\"panel\" style=\"margin-bottom:10px\"><h3>磁力与运动</h3><p>只有固定锚点、磁力箱子与磁力守卫是目标。一次锁定一个有效目标；松键、超出范围、能量耗尽或受到击退时解锁。吸引和排斥对双方施力，固定物体不移动；质量、重力、摩擦影响结果。距离越近力越强，达到上限后不再增加；释放后保留速度。墙壁不阻挡磁力，但阻挡物理移动。</p></article><article class=\"panel\" style=\"margin-bottom:10px\"><h3>Energy 与 Integrity</h3><p>Energy 为 0–100%，仅有效施力时消耗；停止施力并站在稳定地面后延迟恢复。耗尽时仍可移动。Integrity 为 3 点，不自然恢复；守卫接触扣 1 点、击退并暂时无敌，解开磁力锁定。危险坠落扣 1 点并重置；无敌期间不重复扣血。</p></article><article class=\"panel\" style=\"margin-bottom:10px\"><h3>箱子、压力板与升降梯</h3><p>箱子可受磁力、被轨道或墙限制、乘坐升降梯，也可被约束成临时锚点。玩家、箱子或守卫压住压力板时 ON；电梯移动至设定位置并保持，最后一个物体离开后 OFF 并返回。升降梯可运输各对象，本身不是磁力目标。</p></article><article class=\"panel\" style=\"margin-bottom:10px\"><h3>Magnetic Sentinel</h3><p>每个守卫拥有独立巡逻范围。Patrol 往返；Alert 在玩家可见、检测范围内且步行可达时追踪；Return 在位移或追踪后尝试走回原巡逻范围；无法步行返回时 Temporary Patrol 使用原巡逻长度在新位置建立巡逻区。守卫不主动穿墙、跳跃或走下平台，不传送；压板时仍继续行走。新巡逻区的精确边界规则由行为约定记录。</p></article><article class=\"panel\" style=\"margin-bottom:10px\"><h3>检查点与重置</h3><p>新检查点首次激活更新复活点并恢复 Integrity 与 Energy；重复访问不额外恢复。双击 R 或非致命坠落恢复预设可解状态和 Energy，保留剩余 Integrity；Integrity 归零则死亡次数 +1，满血满能量复活。重置位置、速度与磁力锁定，星星及死亡次数保留。</p></article><article class=\"panel\" style=\"margin-bottom:10px\"><h3>进度与反馈</h3><p>通过出口完成关卡，最后的 portal 完成游戏。HUD 显示 Energy、Integrity、星星与死亡次数；锁定、高亮、吸斥效果、状态灯、警戒、损伤、检查点和收集均有清楚反馈；暂停、菜单、结算可正常导航。</p></article></section><section class=\"section\"><h2>四关设计</h2><div class=\"level-list\"><article class=\"panel\"><div class=\"eyebrow\">B / 难度 1/5 · 三星 2/5</div><h3>01 · Broken Transit Line</h3><ul class=\"checklist\"><li>A：安全区试验吸引、排斥及能量；Star 1。</li><li>B：超出普通跳跃距离的缺口，使用锚点跨越；检查点。</li><li>C：更远的跨越，利用惯性及释放时机；Star 2、检查点。</li><li>D：精确高处落点取得 Star 3；主线出口较容易。</li></ul></article><article class=\"panel\"><div class=\"eyebrow\">D / 难度 2/5 · 三星 3/5</div><h3>02 · Security Sector</h3><ul class=\"checklist\"><li>A：安全观察守卫的巡逻、追踪与受力。</li><li>B：使用移动守卫跨越缺口。</li><li>C：观察守卫周期压板与升降梯；利用吸引获取 Star 1；检查点。</li><li>D：隔墙斥力取得 Star 2；拉守卫到独立平台重新巡逻并触发电梯取得 Star 3。</li></ul></article><article class=\"panel\"><div class=\"eyebrow\">C / 难度 3/5 · 三星 4/5</div><h3>03 · Cargo Terminal</h3><ul class=\"checklist\"><li>A：把箱子移到压力板，使升降梯升起并获取 Star 1。</li><li>B：隔墙使用箱子跨越，再推动箱子压板；检查点。</li><li>C：主路径向右，左侧 Star 2 提示凹槽与箱子关系；复用电梯运输第二箱。</li><li>D：将箱子放入高处凹槽，借斥力到达 Star 3。</li></ul></article><article class=\"panel\"><div class=\"eyebrow\">A / 难度 4/5 · 三星 5/5</div><h3>04 · Relay Spire</h3><ul class=\"checklist\"><li>A：Crate 1 压板、临时台阶及移动守卫跨越，Star 1 与 CP-A。</li><li>B：短巡逻守卫、Crate 2 与电梯，安全通过后到 CP-B。</li><li>C：复用电梯，短巡逻守卫操作压力板；运输 Crate 3，获取 Star 2，并将长巡逻守卫移至后方。</li><li>D：深坑用 Crate 3 约束、斥力登梯，再压板通向出口；长巡逻守卫触及远端压力板取得 Star 3。C/D 共用 CP-B。</li></ul></article></div><p class=\"mini\">具体地形草图及位置请使用组长分享的原始设计 PDF；本页整理规则和关卡结构，未公开发布原始作业文件。</p></section>",
+  "docsHtml": "<section class=\"section\" id=\"docs\"><h2>报告与个人贡献</h2><p>作业报告与个人证据使用组长提供的私有共享文件夹。以下模板可复制至 Google Docs / Sheets 或私有仓库。真实测试结果由实际开发过程填写。</p><div class=\"rules-grid\"><article class=\"panel\"><h3>报告结构</h3><p>推荐 15–25 页，正文最多 30 页（不计封面、目录、参考文献、附录）。</p><ol><li>Game Overview · A</li><li>Game Design · A、B、D、E</li><li>Level Design · 各关负责人</li><li>Technical Implementation · 各系统负责人</li><li>Testing & Improvements · 全员记录，A 汇总</li><li>Asset Credits · E 汇总</li><li>Team Contribution Record · A 汇总</li></ol><p>附录：开发日志、五份个人贡献记录、评分标准。技术部分使用短代码示例（约 15 行以内）及截图说明。</p></article><article class=\"panel\"><h3>开发日志与个人记录</h3><p>每项主要贡献保留至少两类证据，例如 Commit 与截图；记录具体问题、修复及验证结果。</p><pre>日期 | 成员 | 任务 | 状态 | 证据（Commit、文件或截图）\n</pre><button data-copytext=\"log\">复制开发日志模板</button><pre>姓名（在私有文件填写）\n1. 分配职责\n2. 已完成任务与具体 Unity 文件/对象\n3. 测试与报告贡献\n4. 每项主要贡献的证据（至少两类来源）\n5. 150–250 words 个人反思：问题、解决方法与收获</pre><button data-copytext=\"contribution\">复制个人贡献模板</button></article></div></section><section class=\"section\"><h2>最终提交清单</h2><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">材料</th><th scope=\"col\">负责人</th></tr></thead><tbody><tr><td>Report PDF：封面姓名和 Student ID、贡献记录及附录、评分标准</td><td>A 汇总；各成员供稿</td></tr><tr><td>PPTX 或 PDF</td><td>E 排版；全员供稿</td></tr><tr><td>Windows Build 文件夹 ZIP 或工作 WebGL 链接</td><td>B</td></tr><tr><td>完整 Unity Project 及 Build 链接，讲师可访问</td><td>B 上传、A 检查</td></tr><tr><td>每关 2–5 张含 HUD 截图</td><td>各关负责人</td></tr><tr><td>GroupName_Assignment2.zip；12 月 18 日 23:59 Moodle</td><td>A</td></tr></tbody></table></div><p>每位成员必须参加演示：12–15 分钟小组展示，约 5 分钟 Q&A；每人解释自己的工作与至少一个设计或开发决定。实际演示时间以 Moodle 通知为准。</p><p class=\"mini\">共享 Google Drive / Docs 链接尚未提供；组长建立文件夹后可更新此入口。不要把姓名、Student ID 或个人评价提交到公开网页仓库。</p></section>",
+  "gitHtml": "<section class=\"section\"><h2>第一次获取项目 · 9 日</h2><ol class=\"checklist\"><li>登录 GitHub，接受组长邀请；安装 GitHub Desktop（或 Git），安装 Unity Hub 与 Unity 2022.3.62f3。</li><li>在 GitHub Desktop 选择 File → Clone Repository，选择 magnetic_momentum；没有访问权限时联系组长。</li><li>在 Unity Hub 中选择 Add / Add project from disk，打开包含 Assets、Packages、ProjectSettings 的工程目录；使用指定版本。</li><li>打开组长提供的场景，进入 Play Mode，确保没有编译错误。</li><li>GitHub Desktop 中切换到组长分配的开发分支（例如 dev-b）；如尚未创建，由组长建立或经其同意创建。选择 Publish branch。</li></ol></section><section class=\"section\"><h2>每天开始与交付</h2><div class=\"rules-grid\"><article class=\"panel\"><h3>开始开发前</h3><p>退出 Play Mode、保存自己的工作。先 Commit 本地修改；Fetch origin，更新 main，再切回个人分支并合并 main（Branch → Merge into current branch）。解决冲突后运行测试场景。</p></article><article class=\"panel\"><h3>提交成果</h3><p>检查 Changes，只提交自己负责的文件及对应 .meta；按功能写 Commit 信息。Push origin 后创建 Pull Request，base 为 main，compare 为自己的分支；写清节点编号、功能与证据，由组长审核合并。</p></article></div><details class=\"accordion\" style=\"margin-top:12px\"><summary>使用命令行（可选）</summary><div class=\"inside\"><pre><code>git clone https://github.com/Loyallier/magnetic_momentum.git\ncd magnetic_momentum\ngit fetch origin\ngit switch dev-b\ngit merge origin/main\n# 开发并保存自己的文件；检查修改\ngit status\ngit add Assets/你的文件及对应.meta\ngit commit -m \"B4: implement magnetic target\"\ngit push -u origin dev-b</code></pre><p class=\"mini\">dev-b 是示例分支；请使用组长实际分配的分支名。完成后在 GitHub 创建 PR。</p></div></details></section><section class=\"section\"><h2>文件规则</h2><p>版本管理保留 Assets、Packages、ProjectSettings 及对应 .meta。统一 Unity .gitignore 排除 Library、Temp、Obj、Logs、UserSettings、Builds 等本地缓存和构建产物。不要直接向 main 推送未经审核的修改。出现冲突时联系文件负责人，不要随意选择覆盖；合并后重新打开 Unity 验证引用及场景。</p></section>",
+  "docsTemplate": "日期 | 成员 | 任务 | 状态 | 证据（Commit、文件或截图）\n",
+  "contribution": "姓名（在私有文件填写）\n1. 分配职责\n2. 已完成任务与具体 Unity 文件/对象\n3. 测试与报告贡献\n4. 每项主要贡献的证据（至少两类来源）\n5. 150–250 words 个人反思：问题、解决方法与收获"
+};
