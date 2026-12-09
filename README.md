@@ -12,3 +12,5 @@ Team reference document: https://docs.google.com/document/d/1tgRpVd4tAYtE2cFV2-A
 Team records: https://docs.google.com/spreadsheets/d/1W6k-p7Y6-DiGzQdeJrw36xViJiUhOCRQn7IYgB-dZr8/edit
 
 Personal task completion: check a task to collapse it and mark the personal Gantt chart. Completion is stored in localStorage under mm-progress-v3; it is local to the browser and is not a shared project status.
+
+V3.2 clarifies cross-member handoffs and public C# API definitions. The shared templates are format examples only; the team Google Doc is the current agreement. Existing task IDs and browser-local completion records remain unchanged.
