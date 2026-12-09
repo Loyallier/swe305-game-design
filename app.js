@@ -15,6 +15,27 @@ const issueUrl=(title,body)=>game+'/issues/new?'+new URLSearchParams({title,body
 const head=(k,t,p)=>'<div class="page-head"><div class="eyebrow">'+h(k)+'</div><h1>'+h(t)+'</h1><p class="lead">'+h(p)+'</p></div>';
 function stored(){try{return localStorage.getItem("mm-role")}catch{return null}}
 function setRole(r){try{localStorage.setItem("mm-role",r)}catch{}}
+// Local checklist only; never publishes a completion status to the team.
+const progressKey="mm-progress-v3";
+function loadProgress(){try{const a=JSON.parse(localStorage.getItem(progressKey)||"[]");return new Set(Array.isArray(a)?a.filter(id=>typeof id==="string"&&byId[id]):[])}catch{return new Set()}}
+let completed=loadProgress();
+const isDone=id=>completed.has(id);
+function setDone(id,value){if(!byId[id])return false;value?completed.add(id):completed.delete(id);try{localStorage.setItem(progressKey,JSON.stringify([...completed]));return true}catch{return false}}
+function progressLabel(r){const own=nodes.filter(n=>roleOf(n)===r),count=own.filter(n=>isDone(n.id)).length;return "已完成 "+count+" / "+own.length+" 项"}
+function updateProgress(id,value){
+const saved=setDone(id,value);
+const e=document.getElementById("node-"+id);
+if(e){
+e.classList.toggle("is-done",value);e.classList.toggle("is-collapsed",value);
+const box=e.querySelector("[data-task-done]");if(box)box.checked=value;
+const status=e.querySelector(".task-state");if(status)status.textContent=value?"已完成":"未完成";
+const toggle=e.querySelector("[data-task-peek]");if(toggle){toggle.textContent="查看任务";toggle.setAttribute("aria-expanded","false")}
+const detail=e.querySelector(".task-expand");if(detail&&value)detail.open=false;
+}
+document.querySelectorAll('.personal-gantt [data-progress-id="'+id+'"]').forEach(el=>el.classList.toggle("is-done",value));
+const counter=document.getElementById("personal-progress");if(counter)counter.textContent=progressLabel(roleOf(byId[id]));
+const storageNote=document.getElementById("progress-note");if(storageNote)storageNote.textContent=saved?"完成状态仅保存在当前浏览器，不会同步给其他成员。":"当前浏览器无法保存状态；本次打开页面内仍可使用。";
+}
 function rolesPage(){
 const saved=stored();
 main.innerHTML='<div class="hero"><div><div class="eyebrow">SWE 305 / ASSIGNMENT 2</div><h1>Magnetic Momentum<br>开发指南</h1><p class="lead">用磁力操纵角色、箱子与守卫，在四个工业场景中探索、解谜并抵达出口。五人共享一个 Unity 工程，独立制作组件，分批交付。</p></div><div class="datebox"><span class="muted">最终提交</span><strong>12 月 18 日 23:59</strong><p>9 日 · 半天前置准备</p><p>10–15 日 · 开发与整合</p><p>16–18 日 · 验收与提交</p></div></div><div class="row"><h2 style="margin:0">选择你的角色</h2>'+(roles[saved]?'<a class="btn quiet" href="#role/'+saved+'">继续我的流程 · '+saved+'</a>':'')+'</div><p class="muted">先阅读完整职责，再选择有兴趣的岗位。选择仅保存在本机；正式分工由团队确定。A 为组长岗位。</p><div class="roles">'+Object.entries(roles).map(([id,r])=>'<article class="role"><div><div class="role-head"><span class="letter">'+id+'</span><div><h2>'+h(r.name)+'</h2><div class="en">'+h(r.en)+'</div></div></div><p>'+h(r.desc)+'</p><p class="mini">工作侧重：'+h(r.work)+'</p></div><div><ul>'+r.tasks.map(t=>'<li>'+h(t)+'</li>').join("")+'<li class="tester">'+h(r.tester)+'</li></ul><div class="role-bottom"><button class="'+(id==="A"?"quiet":"primary")+'" data-role="'+id+'">'+(id==="A"?"查看组长流程":"选择 / 查看流程")+'　→</button>'+(id===saved?'<span class="role-note">当前浏览角色</span>':'')+'</div></div></article>').join("")+'</div><section class="section"><h2>公共入口</h2><div class="section-nav"><a href="#schedule">交付计划</a><a href="#shared">协作约定</a><a href="#reference">参考资料</a><a href="#issues">待解决问题</a><a href="https://docs.google.com/document/d/1tgRpVd4tAYtE2cFV2-AWkmYAoXYRwerbxdEj0-mo_IM/edit" target="_blank" rel="noopener">团队 Google 共享文档</a><a href="https://docs.google.com/spreadsheets/d/1W6k-p7Y6-DiGzQdeJrw36xViJiUhOCRQn7IYgB-dZr8/edit" target="_blank" rel="noopener">团队 Google Sheet</a></div></section>';
@@ -24,8 +45,9 @@ return '<ul class="delivery-list">'+n.deliver.map(d=>'<li>'+h(d.text)+'<small>�
 }
 function nodeCard(n,open=false){
 const collab=n.collab.length?'<h4>协作对象</h4><ul class="collab-list">'+n.collab.map(c=>'<li><strong>'+h(c.type+' '+c.who)+'</strong>：'+h(c.text)+'</li>').join("")+'</ul>':'';
+const done=isDone(n.id),collapsed=done&&!open;
 const ms='<div class="task-milestones">'+n.milestones.map(m=>'<div><strong>'+h(m.day+' 日'+(m.slot?' · '+m.slot:''))+'</strong> '+h(m.label)+' <span class="mini">→ '+h(m.to)+'</span></div>').join("")+'</div>';
-return '<article class="task-card" id="node-'+n.id+'"><div class="task-heading"><div class="task-id">'+n.id+'<small>负责</small></div><div><div class="mini">'+h(dates(n))+'</div><h3>'+h(n.title)+'</h3><p>'+h(n.summary)+'</p></div></div><div class="task-delivery"><h4>交付物与交付方式</h4>'+delivery(n)+ms+'</div><details class="task-expand" '+(open?'open':'')+'><summary>展开具体说明、协作与测试</summary><div class="task-instructions"><h4>具体怎么做</h4>'+bullet(n.steps)+collab+'<h4>需要完成的测试 / 检查</h4>'+bullet(n.tests)+'<h4>完成标准</h4><p>'+h(n.accept)+'</p><h4>相关资料</h4><div class="section-nav">'+n.refs.map(k=>resLink(k)).join("")+'</div></div></details></article>';
+return '<article class="task-card'+(done?' is-done':'')+(collapsed?' is-collapsed':'')+'" id="node-'+n.id+'"><div class="task-heading"><div class="task-id">'+n.id+'<small>负责</small></div><div><div class="mini">'+h(dates(n))+'</div><h3>'+h(n.title)+'</h3><p>'+h(n.summary)+'</p></div><div class="task-controls"><label class="task-check"><input type="checkbox" data-task-done="'+n.id+'" '+(done?'checked':'')+' aria-label="'+h(n.title+' 已完成')+'"><span class="task-state">'+(done?'已完成':'未完成')+'</span></label><button type="button" class="task-peek" data-task-peek="'+n.id+'" aria-expanded="'+(!collapsed)+'">'+(collapsed?'查看任务':'收起任务')+'</button></div></div><div class="task-delivery"><h4>交付物与交付方式</h4>'+delivery(n)+ms+'</div><details class="task-expand" '+(open?'open':'')+'><summary>展开具体说明、协作与测试</summary><div class="task-instructions"><h4>具体怎么做</h4>'+bullet(n.steps)+collab+'<h4>需要完成的测试 / 检查</h4>'+bullet(n.tests)+'<h4>完成标准</h4><p>'+h(n.accept)+'</p><h4>相关资料</h4><div class="section-nav">'+n.refs.map(k=>resLink(k)).join("")+'</div></div></details></article>';
 }
 const allDays=Array.from({length:10},(_,i)=>i+9);
 function gantt(people,personal=false){
@@ -38,7 +60,7 @@ const ms=n.milestones.filter(m=>m.day>=a&&m.day<=b);
 const dots=ms.map(m=>'<span class="g-milestone" style="left:'+((m.day-a+.5)/(b-a+1)*100)+'%" aria-hidden="true"></span>').join("");
 return '<a class="g-bar '+cls+'" href="'+taskHref(n)+'" style="grid-column:'+(a-7)+' / '+(b-6)+'" title="'+h(n.title+' · '+a+'–'+b+' 日'+(k==="support"?' · 接入与修复':'')+(ms.length?'；交付：'+ms.map(m=>m.day+' 日 '+m.label).join('；'):''))+'" aria-label="'+h(n.id+' '+n.title+' '+a+' 至 '+b+' 日；查看任务')+'">'+dots+'</a>';
 }).join("");
-return '<div class="g-row"><div class="g-label"><b>'+n.id+'</b>'+anchor(taskHref(n),n.title)+'</div>'+grid+bars+'</div>';
+return '<div class="g-row'+(personal&&isDone(n.id)?' is-done':'')+'"'+(personal?' data-progress-id="'+n.id+'"':'')+'><div class="g-label"><b>'+n.id+'</b>'+anchor(taskHref(n),n.title)+'<span class="g-done-mark" aria-label="已完成">✓</span></div>'+grid+bars+'</div>';
 }).join("")).join("");
 return '<div class="gantt-wrap"><div class="gantt '+(personal?'personal-gantt':'')+'"><div class="g-row g-head"><div class="g-label">任务 / 12 月</div>'+days+'</div>'+lines+'</div></div><div class="g-legend"><span><i class="dot" style="background:#787e79"></i>准备</span><span><i class="dot" style="background:#66856f"></i>主要工作</span><span><i class="dot" style="background:#d5e1da"></i>资源接入与修复</span><span><i class="diamond"></i>关键交付</span></div>';
 }
@@ -49,10 +71,10 @@ let cards=dev.map(n=>nodeCard(n,n.id===id)).join("");
 if(r==="D")cards='<div class="two-path task-path"><div><div class="path-label">守卫系统</div>'+nodeCard(byId.D2,id==="D2")+'</div><div><div class="path-label">游戏进度与界面</div>'+nodeCard(byId.D3,id==="D3")+'</div></div>'+nodeCard(byId.D4,id==="D4");
 const own=milestones.filter(m=>m.role===r).sort((a,b)=>a.day-b.day||a.slot.localeCompare(b.slot));
 const upcoming=own.map(m=>'<div class="personal-milestone"><span>'+m.day+' 日'+(m.slot?' · '+h(m.slot):'')+'</span>'+anchor(taskHref(byId[m.id]),m.label)+'<small>→ '+h(m.to)+'</small></div>').join("");
-main.innerHTML='<a class="back" href="#roles">← 返回角色选择</a>'+head("MY WORKFLOW / "+r,r+" · "+rr.name,rr.desc)+'<section class="personal-plan"><h2>个人甘特图</h2><p class="mini">点击任务条或交付项可展开对应任务。工作可并行推进；日期表示计划，不代表实际完成。</p>'+gantt([r],true)+'<details class="accordion"><summary>查看我的关键交付日期</summary><div class="inside personal-milestones">'+upcoming+'</div></details></section><div class="flow task-flow"><div class="phase"><h2>工作任务</h2><span>展开查看具体怎么做</span></div>'+(prep.length?'<div class="path-label prep-label">开工所需准备</div>'+prep.map(n=>nodeCard(n,n.id===id)).join(""):'')+cards+'<div class="note">日常开发：提交前自测；保留 Commit 和截图，填写 '+resLink("log")+' 和 '+resLink("testing")+'。报告供稿、个人贡献记录和演示要求见 '+resLink("report")+'。需要其他成员使用的组件，在 PR 合并后主动通知。</div></div>';
+main.innerHTML='<a class="back" href="#roles">← 返回角色选择</a>'+head("MY WORKFLOW / "+r,r+" · "+rr.name,rr.desc)+'<section class="personal-plan"><div class="row plan-heading"><h2>个人甘特图</h2><span id="personal-progress" role="status">'+progressLabel(r)+'</span></div><p class="mini">点击任务条可查看任务；勾选完成后自动收起卡片，甘特图同步标记。<span id="progress-note">完成状态仅保存在当前浏览器，不会同步给其他成员。</span></p>'+gantt([r],true)+'<details class="accordion"><summary>查看我的关键交付日期</summary><div class="inside personal-milestones">'+upcoming+'</div></details></section><div class="flow task-flow"><div class="phase"><h2>工作任务</h2><span>展开查看具体怎么做</span></div>'+(prep.length?'<div class="path-label prep-label">开工所需准备</div>'+prep.map(n=>nodeCard(n,n.id===id)).join(""):'')+cards+'<div class="note">日常开发：提交前自测；保留 Commit 和截图，填写 '+resLink("log")+' 和 '+resLink("testing")+'。报告供稿、个人贡献记录和演示要求见 '+resLink("report")+'。需要其他成员使用的组件，在 PR 合并后主动通知。</div></div>';
 if(id&&byId[id]&&roleOf(byId[id])===r)requestAnimationFrame(()=>openTask(id));
 }
-function openTask(id){const e=document.getElementById("node-"+id);if(e){const d=e.querySelector(".task-expand");if(d)d.open=true;e.scrollIntoView({block:"start",behavior:"auto"})}}
+function openTask(id){const e=document.getElementById("node-"+id);if(e){e.classList.remove("is-collapsed");const p=e.querySelector("[data-task-peek]");if(p){p.textContent="收起任务";p.setAttribute("aria-expanded","true")}const d=e.querySelector(".task-expand");if(d)d.open=true;e.scrollIntoView({block:"start",behavior:"auto"})}}
 function schedule(){
 const people=Object.keys(roles);
 const matrix='<div class="table-wrap delivery-matrix"><table><thead><tr><th>日期</th>'+people.map(r=>'<th>'+anchor("#role/"+r,r+' · '+roles[r].name)+'</th>').join("")+'</tr></thead><tbody>'+allDays.map(d=>'<tr><th scope="row">'+d+' 日</th>'+people.map(r=>{const list=milestones.filter(m=>m.role===r&&m.day===d).sort((a,b)=>(a.slot==="前段"?0:a.slot==="后段"?2:1)-(b.slot==="前段"?0:b.slot==="后段"?2:1));return '<td>'+(list.length?list.map(m=>'<div class="matrix-item">'+anchor(taskHref(byId[m.id]),m.label)+(m.slot?'<small>'+h(m.slot)+'</small>':'')+'</div>').join(""):'<span class="mini">—</span>')+'</td>'}).join("")+'</tr>').join("")+'</tbody></table></div>';
@@ -79,9 +101,13 @@ main.innerHTML=head("REFERENCE","参考资料","按需要打开团队文档或�
 function git(){main.innerHTML=head("06 / VERSION CONTROL","GitHub 操作","使用同一个 Unity 项目，组长维护 main；每人使用自己的开发分支。不要把本网站仓库当作游戏工程。")+'<p><a class="btn primary" href="'+game+'" target="_blank" rel="noopener">打开 Unity 游戏仓库 →</a> <a class="btn quiet" href="'+site+'" target="_blank" rel="noopener">网页源码仓库</a></p>'+gitHtml;}
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt);if(el)el.textContent="已复制"}catch{const ta=document.createElement("textarea");ta.value=txt;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();if(el)el.textContent=ok?"已复制":"复制失败，请选中文字手动复制"}}
 function download(key){const t=templates[key],url=URL.createObjectURL(new Blob(["\uFEFF"+tsv(t)],{type:"text/tab-separated-values;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=key+".tsv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.addEventListener("change",e=>{
+const input=e.target;if(input&&input.dataset&&input.dataset.taskDone)updateProgress(input.dataset.taskDone,input.checked);
+});
 document.addEventListener("click",e=>{
 const a=e.target.closest("a");if(a&&a.getAttribute("href")===location.hash&&/^#role\/[A-E]\/[A-E][0-9]+$/.test(location.hash)){e.preventDefault();openTask(location.hash.split("/")[2]);return;}
 const b=e.target.closest("button");if(!b)return;
+if(b.dataset.taskPeek){const e=document.getElementById("node-"+b.dataset.taskPeek);if(e){const collapsed=e.classList.toggle("is-collapsed");b.textContent=collapsed?"查看任务":"收起任务";b.setAttribute("aria-expanded",String(!collapsed));if(collapsed){const detail=e.querySelector(".task-expand");if(detail)detail.open=false}}return;}
 if(b.dataset.role){setRole(b.dataset.role);location.hash="role/"+b.dataset.role}
 if(b.dataset.copy){copy(tsv(templates[b.dataset.copy]),document.getElementById("status-"+b.dataset.copy))}
 if(b.dataset.download)download(b.dataset.download);

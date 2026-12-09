@@ -10,3 +10,5 @@ V3: 21 work packages with deliverables, handoff methods, collaboration and tests
 
 Team reference document: https://docs.google.com/document/d/1tgRpVd4tAYtE2cFV2-AWkmYAoXYRwerbxdEj0-mo_IM/edit
 Team records: https://docs.google.com/spreadsheets/d/1W6k-p7Y6-DiGzQdeJrw36xViJiUhOCRQn7IYgB-dZr8/edit
+
+Personal task completion: check a task to collapse it and mark the personal Gantt chart. Completion is stored in localStorage under mm-progress-v3; it is local to the browser and is not a shared project status.
