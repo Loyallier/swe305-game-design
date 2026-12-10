@@ -2330,8 +2330,8 @@
         },
         {
           "id": "link_mwlih6f0_3",
-          "from": "elevator_mwbh4je7_18",
-          "to": "pressure_plate_mwbhcgun_1a",
+          "from": "pressure_plate_mwbhcgun_1a",
+          "to": "elevator_mwbh4je7_18",
           "action": "activate"
         },
         {
