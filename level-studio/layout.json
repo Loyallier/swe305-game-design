@@ -1,0 +1,2370 @@
+{
+  "format": "magnetic-momentum-layout",
+  "version": "2.0.0",
+  "project": {
+    "title": "Magnetic Momentum",
+    "description": "2D magnetic puzzle-platformer level concept",
+    "targetPlatform": "PC",
+    "engine": "Unity 2D"
+  },
+  "rules": {
+    "controls": "A/D move, Space jump, mouse aim, left attract, right repel",
+    "magnetCharges": 3,
+    "energyRecovery": "refill on safe ground",
+    "magnetTargeting": "single visible metallic target in range"
+  },
+  "levels": [
+    {
+      "id": "level_mwapzvy3_1",
+      "name": "Level 1 — Broken Transit Line",
+      "world": {
+        "width": 3520,
+        "height": 1200,
+        "grid": 40
+      },
+      "entities": [
+        {
+          "id": "platform_mwapzvy3_2",
+          "kind": "platform",
+          "name": "Area A · 安全教学平台",
+          "x": 0,
+          "y": 980,
+          "w": 680,
+          "h": 140,
+          "properties": {
+            "solid": true
+          },
+          "notes": "宽平台，无坠落风险；允许玩家试吸引/排斥。"
+        },
+        {
+          "id": "player_start_mwapzvy3_3",
+          "kind": "player_start",
+          "name": "Player Start",
+          "x": 120,
+          "y": 904,
+          "w": 64,
+          "h": 76,
+          "properties": {
+            "energyCharges": 0,
+            "energyModel": "continuous_bar",
+            "integrity": 3
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnet_anchor_mwapzvy3_4",
+          "kind": "magnet_anchor",
+          "name": "教学固定磁铁",
+          "x": 390,
+          "y": 620,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 430,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": "在安全平台上第一次展示锁定、高亮、吸引和排斥。"
+        },
+        {
+          "id": "note_mwapzvy3_5",
+          "kind": "note",
+          "name": "A · Safe Magnetic Introduction",
+          "x": 70,
+          "y": 430,
+          "w": 330,
+          "h": 95,
+          "properties": {
+            "text": "先在无坠落风险的平台测试吸引、排斥与 Energy Bar，尝试成功奖励第一颗星星"
+          },
+          "notes": ""
+        },
+        {
+          "id": "pit_mwapzvy3_6",
+          "kind": "pit",
+          "name": "Area B · First Gap",
+          "x": 680,
+          "y": 1000,
+          "w": 320,
+          "h": 200,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": "普通跳跃不足以跨越；主解为吸引固定锚点。"
+        },
+        {
+          "id": "magnet_anchor_mwapzvy3_7",
+          "kind": "magnet_anchor",
+          "name": "First Gap Anchor",
+          "x": 800,
+          "y": 640,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 520,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_8",
+          "kind": "platform",
+          "name": "Safe Landing B",
+          "x": 1000,
+          "y": 880,
+          "w": 320,
+          "h": 80,
+          "properties": {
+            "solid": true,
+            "text": "只测试：吸引固定目标会移动玩家。失败后快速回到安全落脚点。尝试后，可以"
+          },
+          "notes": "第一次磁力跨越后的宽落脚区；更新 Safe Landing Point。"
+        },
+        {
+          "id": "route_main_mwapzvy3_9",
+          "kind": "route_main",
+          "name": "吸引固定锚点跨越第一缺口",
+          "x": 560,
+          "y": 930,
+          "w": 480,
+          "h": -80,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_a",
+          "kind": "note",
+          "name": "B · First Gap",
+          "x": 830,
+          "y": 400,
+          "w": 340,
+          "h": 95,
+          "properties": {
+            "text": "只测试：吸引固定目标会移动玩家。失败后快速回到安全落脚点。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "pit_mwapzvy3_b",
+          "kind": "pit",
+          "name": "Area C · Momentum Gap",
+          "x": 1720,
+          "y": 960,
+          "w": 640,
+          "h": 240,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": "需要先吸引获得高度/速度，再松开或排斥改变轨迹。"
+        },
+        {
+          "id": "magnet_anchor_mwapzvy3_c",
+          "kind": "magnet_anchor",
+          "name": "Momentum Anchor",
+          "x": 1880,
+          "y": 480,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 570,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_d",
+          "kind": "platform",
+          "name": "Safe Landing C",
+          "x": 2280,
+          "y": 800,
+          "w": 470,
+          "h": 100,
+          "properties": {
+            "solid": true
+          },
+          "notes": "完成主要磁力组合后的安全区。"
+        },
+        {
+          "id": "route_main_mwapzvy3_e",
+          "kind": "route_main",
+          "name": "先吸引获得高度与速度",
+          "x": 1510,
+          "y": 850,
+          "w": 390,
+          "h": -290,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_f",
+          "kind": "route_main",
+          "name": "释放 / 排斥后飞向落脚区",
+          "x": 1950,
+          "y": 560,
+          "w": 440,
+          "h": 190,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_g",
+          "kind": "note",
+          "name": "C · Attraction → Release / Repel",
+          "x": 1760,
+          "y": 320,
+          "w": 320,
+          "h": 90,
+          "properties": {
+            "text": "关键学习：何时停止施力同样重要。成功可获得第二颗星星"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwapzvy3_h",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint",
+          "x": 2380,
+          "y": 700,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "首次激活恢复 Integrity / Energy；后续重复经过不再次治疗。"
+        },
+        {
+          "id": "pit_mwapzvy3_i",
+          "kind": "pit",
+          "name": "Area D · Final Gap",
+          "x": 2750,
+          "y": 800,
+          "w": 400,
+          "h": 320,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnet_anchor_mwapzvy3_j",
+          "kind": "magnet_anchor",
+          "name": "Final Anchor",
+          "x": 2840,
+          "y": 440,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 470,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_k",
+          "kind": "platform",
+          "name": "Exit Platform",
+          "x": 3150,
+          "y": 760,
+          "w": 370,
+          "h": 110,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "exit_mwapzvy3_l",
+          "kind": "exit",
+          "name": "Exit",
+          "x": 3370,
+          "y": 632,
+          "w": 75,
+          "h": 128,
+          "properties": {},
+          "notes": ""
+        },
+        {
+          "id": "oneway_mwapzvy3_m",
+          "kind": "oneway",
+          "name": "Mastery Star Ledge",
+          "x": 3160,
+          "y": 560,
+          "w": 160,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": "奖励路线落脚点；比主路线要求更精确的惯性控制。"
+        },
+        {
+          "id": "collectible_mwapzvy3_n",
+          "kind": "collectible",
+          "name": "Optional Mastery Star",
+          "x": 3200,
+          "y": 480,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_o",
+          "kind": "route_main",
+          "name": "宽容的最终主路线",
+          "x": 2560,
+          "y": 740,
+          "w": 700,
+          "h": -30,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_bonus_mwapzvy3_p",
+          "kind": "route_bonus",
+          "name": "高处惯性奖励路线",
+          "x": 2600,
+          "y": 735,
+          "w": 520,
+          "h": -200,
+          "properties": {
+            "purpose": "bonus"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_q",
+          "kind": "note",
+          "name": "D · Main vs Mastery",
+          "x": 2760,
+          "y": 170,
+          "w": 360,
+          "h": 95,
+          "properties": {
+            "text": "出口路线较宽容；星星路线要求更准确的施力与释放时机。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwaww6v3_2o",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint 复制",
+          "x": 1120,
+          "y": 800,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "首次激活恢复 Integrity / Energy；后续重复经过不再次治疗。"
+        },
+        {
+          "id": "collectible_mwbj8zp5_1r",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 2200,
+          "y": 560,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbj98i4_1s",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 400,
+          "y": 720,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwc1rndg_4",
+          "kind": "checkpoint",
+          "name": "检查点",
+          "x": 400,
+          "y": 880,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwc2q3l6_9",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 1400,
+          "y": 880,
+          "w": 240,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc2qpcx_a",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1360,
+          "y": 680,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "这次利用一个极其简单的跳跃，教授存档点知识，引导玩家回档到左侧平台。"
+          },
+          "notes": ""
+        }
+      ],
+      "connections": [],
+      "notes": "Purpose: teach self-movement before any environment puzzle. Pacing = safe experiment → first gap → attraction/release/repulsion → checkpoint/rest → optional mastery route → exit.\nDifficulty: 1/5.\nSafe landing areas are named platforms; falling costs 1 Integrity and returns to the latest valid safe landing without resetting the puzzle.\nGreybox checks required: normal jump range must NOT clear the marked magnetic gaps; anchor ranges and force must make the main route forgiving, while the star route needs more precise timing."
+    },
+    {
+      "id": "level_mwapzvy3_r",
+      "name": "Level 2 — Cargo Terminal",
+      "world": {
+        "width": 4060,
+        "height": 1260,
+        "grid": 40
+      },
+      "entities": [
+        {
+          "id": "platform_mwapzvy3_s",
+          "kind": "platform",
+          "name": "Area A · Cargo Floor",
+          "x": 0,
+          "y": 1040,
+          "w": 1280,
+          "h": 140,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "player_start_mwapzvy3_t",
+          "kind": "player_start",
+          "name": "Player Start",
+          "x": 120,
+          "y": 964,
+          "w": 64,
+          "h": 76,
+          "properties": {
+            "energyCharges": 0,
+            "energyModel": "continuous_bar",
+            "integrity": 3
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwapzvy3_v",
+          "kind": "metal_crate",
+          "name": "Teaching Crate",
+          "x": 500,
+          "y": 955,
+          "w": 84,
+          "h": 84,
+          "properties": {
+            "mass": 3,
+            "magnetic": true,
+            "railBound": true
+          },
+          "notes": "第一次只需把箱子推到压力板。"
+        },
+        {
+          "id": "pressure_plate_mwapzvy3_w",
+          "kind": "pressure_plate",
+          "name": "Teaching Pressure Plate",
+          "x": 900,
+          "y": 1016,
+          "w": 120,
+          "h": 24,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwapzvy3_x",
+          "kind": "elevator",
+          "name": "Teaching Elevator",
+          "x": 1080,
+          "y": 1010,
+          "w": 200,
+          "h": 30,
+          "properties": {
+            "travelX": 0,
+            "travelY": -230,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": "持续受压才保持上升位置。"
+        },
+        {
+          "id": "platform_mwapzvy3_y",
+          "kind": "platform",
+          "name": "Observation / Rest Platform",
+          "x": 1280,
+          "y": 780,
+          "w": 360,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": "安全观察压力板松开后电梯回程。"
+        },
+        {
+          "id": "route_main_mwapzvy3_z",
+          "kind": "route_main",
+          "name": "推箱 → 压板 → 乘梯",
+          "x": 380,
+          "y": 970,
+          "w": 1040,
+          "h": -230,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_10",
+          "kind": "note",
+          "name": "A · Cause and Effect",
+          "x": 680,
+          "y": 680,
+          "w": 360,
+          "h": 90,
+          "properties": {
+            "text": "1. 玩家初次接触升降梯，成功可拿首颗星星"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_11",
+          "kind": "platform",
+          "name": "Transition Floor",
+          "x": 1640,
+          "y": 880,
+          "w": 280,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": "从教学电梯下来后进入顺序谜题。"
+        },
+        {
+          "id": "wall_mwapzvy3_12",
+          "kind": "wall",
+          "name": "Crate Brace Wall",
+          "x": 2000,
+          "y": 640,
+          "w": 40,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": "货箱初始贴墙/受平台约束，方便玩家从下方吸引自己上升。"
+        },
+        {
+          "id": "platform_mwapzvy3_13",
+          "kind": "platform",
+          "name": "Area B · Cargo High Platform",
+          "x": 2000,
+          "y": 720,
+          "w": 760,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwapzvy3_14",
+          "kind": "metal_crate",
+          "name": "Dual-purpose Crate",
+          "x": 2040,
+          "y": 640,
+          "w": 84,
+          "h": 84,
+          "properties": {
+            "mass": 3.4,
+            "magnetic": true,
+            "railBound": false
+          },
+          "notes": "先作为玩家上高台的磁力支点，再被推往压力板。"
+        },
+        {
+          "id": "pressure_plate_mwapzvy3_15",
+          "kind": "pressure_plate",
+          "name": "Main Puzzle Pressure Plate",
+          "x": 2400,
+          "y": 720,
+          "w": 120,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous",
+            "text": "4. 上升后可以选择直接向右通关，但是左侧有第二颗星星，诱导玩家向左探索平台，玩家到左侧平台后，必须重新释放升降梯才能再次乘坐到右侧平台。玩家在这里会被提醒升降梯的可反复使用，同时注意到目前看似没有作用的右侧货箱。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "pit_mwapzvy3_16",
+          "kind": "pit",
+          "name": "High Platform Gap",
+          "x": 1280,
+          "y": 1080,
+          "w": 2720,
+          "h": 120,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": "普通跳跃不能从下层直接到高台；货箱位置提供磁力上升机会。"
+        },
+        {
+          "id": "elevator_mwapzvy3_17",
+          "kind": "elevator",
+          "name": "Main Puzzle Elevator",
+          "x": 2760,
+          "y": 920,
+          "w": 240,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -480,
+            "speed": 105,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_18",
+          "kind": "platform",
+          "name": "Upper Exit Approach",
+          "x": 3000,
+          "y": 440,
+          "w": 240,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_19",
+          "kind": "route_main",
+          "name": "先利用货箱吸引",
+          "x": 1880,
+          "y": 840,
+          "w": 240,
+          "h": 40,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_1b",
+          "kind": "route_main",
+          "name": "货箱持续压板，玩家乘梯上层",
+          "x": 2680,
+          "y": 680,
+          "w": 440,
+          "h": -290,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_1c",
+          "kind": "note",
+          "name": "B · Position Before Function",
+          "x": 1840,
+          "y": 800,
+          "w": 390,
+          "h": 95,
+          "properties": {
+            "text": "2. 先利用货箱的位置飞跃平台，跌落可以快速重置，上一个检查点很近，不需要玩家额外重复无关操作。下一个平台是检查点，不仅将这个小小挑战独立出来，而且也让之后的失败不需要再重复这次跳跃"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwapzvy3_1d",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint",
+          "x": 3070,
+          "y": 340,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "完成核心顺序谜题后进入休息区。"
+        },
+        {
+          "id": "collectible_mwapzvy3_1f",
+          "kind": "collectible",
+          "name": "Optional Cargo Mastery Star",
+          "x": 3480,
+          "y": 200,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 150,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_1h",
+          "kind": "platform",
+          "name": "Exit Platform",
+          "x": 3400,
+          "y": 440,
+          "w": 640,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "exit_mwapzvy3_1i",
+          "kind": "exit",
+          "name": "Exit",
+          "x": 3900,
+          "y": 302,
+          "w": 75,
+          "h": 128,
+          "properties": {},
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_1j",
+          "kind": "route_main",
+          "name": "Checkpoint 后安全前往出口",
+          "x": 3130,
+          "y": 390,
+          "w": 970,
+          "h": -10,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_bonus_mwapzvy3_1k",
+          "kind": "route_bonus",
+          "name": "利用熟悉对象与惯性取得星星",
+          "x": 3560,
+          "y": 400,
+          "w": 120,
+          "h": -120,
+          "properties": {
+            "purpose": "bonus"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_1l",
+          "kind": "note",
+          "name": "C · Cargo Mastery",
+          "x": 3080,
+          "y": 80,
+          "w": 400,
+          "h": 90,
+          "properties": {
+            "text": "6. 最后一颗星星不仅更灵活地利用已学磁力关系，而且还需要玩家发现可以用升降梯运送下方货箱。\n继而玩家可能会将货箱推到固定坑前犹豫，随后发现站在货箱上依旧够不到星星，只能选择将其推进坑中固定，用磁力弹射自身拿到最后一颗星星。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwawvndt_2n",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint 复制",
+          "x": 1440,
+          "y": 680,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "完成核心顺序谜题后进入休息区。"
+        },
+        {
+          "id": "platform_mwbi8qx6_1e",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 2080,
+          "y": 920,
+          "w": 680,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbia6sv_1f",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 2520,
+          "y": 560,
+          "w": 20,
+          "h": 160,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbibxvl_1g",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 1160,
+          "y": 680,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbic0yz_1h",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 2560,
+          "y": 640,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true,
+            "text": "4. 上升后可以选择直接向右通关，但是左侧有第二颗星星，诱导玩家向左探索平台，玩家到左侧平台后，必须重新释放升降梯才能再次乘坐到右侧平台。此外，玩家在这一步不仅会重新发现升降梯可以反复操作，还会疑惑右侧箱子的用途，诱导玩家想到此货箱与右侧星星、星星下方完全匹配货箱大小的坑洞之间的联系，为之后将货箱推上升降梯铺垫。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwbiftm3_1i",
+          "kind": "checkpoint",
+          "name": "检查点",
+          "x": 2240,
+          "y": 820,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwbihrop_1k",
+          "kind": "metal_crate",
+          "name": "金属货箱",
+          "x": 2680,
+          "y": 640,
+          "w": 80,
+          "h": 80,
+          "properties": {
+            "mass": 3,
+            "magnetic": true,
+            "railBound": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbiiwjh_1m",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 3240,
+          "y": 520,
+          "w": 160,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbiizl1_1n",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 3240,
+          "y": 440,
+          "w": 40,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbij22g_1o",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 3360,
+          "y": 440,
+          "w": 40,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc1w523_5",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2600,
+          "y": 800,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "3. 利用磁力隔墙拉动原先用作磁力锚点的货箱，货箱压住压力板即可使升降梯上升。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc1yq9d_6",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2760,
+          "y": 280,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "4. 上升后可以选择直接向右通关，但是左侧有第二颗星星，诱导玩家向左探索平台，玩家到左侧平台后，必须重新用磁力隔墙排斥移开第一个货箱使升降梯下降，之后再隔墙吸回来升降梯才能再次上升，玩家才能再次乘坐到右侧平台。\n首先上升到顶端再诱导玩家向左跳下是为了让玩家观察第三颗星星和地上与货箱大小完全一致的坑。这里第二颗星星所在的坑的地形也有些类似第三颗星星所处位置下方的坑，但是两个坑功能完全不同，比较tricky。\n接下来就是到左侧引导玩家想到无用货箱与坑的联系，之前的tricky点后续就在这里解决。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwc2c0op_7",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 2640,
+          "y": 640,
+          "w": 20,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc2dvde_8",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2440,
+          "y": 440,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "5. 玩家向左跳到这个中间平台后，在两堵墙之间得到第二颗星星，随后会发现，需要重新升降升降梯才能回到高处平台，但是左侧墙壁很高无法跨越，因此玩家将复习隔墙使用磁力的高级用法，操纵升降梯。此外，玩家会发现右侧有一个“无用货箱2”，自身正好处于两面有墙的完美推拉位置，随后可以联想到上方与货箱大小一致的坑，以及高处星星，这里诱导玩家将货箱2推上升降梯，玩家将在这里第一次发现升降梯可以运送货箱。"
+          },
+          "notes": ""
+        }
+      ],
+      "connections": [
+        {
+          "id": "link_mwapzvy3_1m",
+          "from": "pressure_plate_mwapzvy3_w",
+          "to": "elevator_mwapzvy3_x",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwapzvy3_1n",
+          "from": "pressure_plate_mwapzvy3_15",
+          "to": "elevator_mwapzvy3_17",
+          "action": "activate"
+        }
+      ],
+      "notes": "Purpose: develop magnetism from self-movement into environment manipulation. Pacing = simple crate/plate cause-and-effect → sequence puzzle using crate position before function → checkpoint/rest → optional mastery use → exit.\nDifficulty: 2/5. No sentinels: cognitive load comes from player + crate + switch/elevator state.\nGreybox checks required: crate mass/friction, wall-bracing effectiveness, elevator carrying behavior, and geometry that prevents bypassing the intended high platform with a normal jump."
+    },
+    {
+      "id": "level_mwapzvy3_1o",
+      "name": "Level 3 — Security Sector",
+      "world": {
+        "width": 4700,
+        "height": 1320,
+        "grid": 40
+      },
+      "entities": [
+        {
+          "id": "platform_mwapzvy3_1p",
+          "kind": "platform",
+          "name": "Area A · Safe Security Floor",
+          "x": 0,
+          "y": 1080,
+          "w": 1200,
+          "h": 160,
+          "properties": {
+            "solid": true
+          },
+          "notes": "宽平台，第一次守卫接触不会直接坠落。"
+        },
+        {
+          "id": "player_start_mwapzvy3_1q",
+          "kind": "player_start",
+          "name": "Player Start",
+          "x": 120,
+          "y": 1004,
+          "w": 64,
+          "h": 76,
+          "properties": {
+            "energyCharges": 0,
+            "energyModel": "continuous_bar",
+            "integrity": 3
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwapzvy3_1r",
+          "kind": "checkpoint",
+          "name": "Initial Checkpoint",
+          "x": 220,
+          "y": 980,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnetic_guard_mwapzvy3_1s",
+          "kind": "magnetic_guard",
+          "name": "First Sentinel",
+          "x": 720,
+          "y": 1004,
+          "w": 86,
+          "h": 76,
+          "properties": {
+            "mass": 2.2,
+            "magnetic": true,
+            "patrolDistance": 430,
+            "range": 400,
+            "canBePushedOff": true
+          },
+          "notes": "第一次只学习 Patrol / Alert / 击退 / 可受磁力影响。"
+        },
+        {
+          "id": "route_main_mwapzvy3_1t",
+          "kind": "route_main",
+          "name": "观察并低风险接触第一名守卫",
+          "x": 330,
+          "y": 1020,
+          "w": 910,
+          "h": 0,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_1u",
+          "kind": "note",
+          "name": "A · Safe First Encounter",
+          "x": 500,
+          "y": 760,
+          "w": 360,
+          "h": 90,
+          "properties": {
+            "text": "1. 先学习守卫行为与伤害，再提高空间风险。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "pit_mwapzvy3_1v",
+          "kind": "pit",
+          "name": "Area B · Moving Anchor Gap",
+          "x": 1200,
+          "y": 1080,
+          "w": 3360,
+          "h": 200,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_1w",
+          "kind": "platform",
+          "name": "Moving Anchor Landing",
+          "x": 1240,
+          "y": 760,
+          "w": 360,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": "宽目标平台，减少纯操作失败。"
+        },
+        {
+          "id": "magnetic_guard_mwapzvy3_1x",
+          "kind": "magnetic_guard",
+          "name": "Moving Anchor Sentinel",
+          "x": 1240,
+          "y": 680,
+          "w": 80,
+          "h": 80,
+          "properties": {
+            "mass": 2.1,
+            "magnetic": true,
+            "patrolDistance": 300,
+            "range": 520,
+            "canBePushedOff": true
+          },
+          "notes": "玩家利用其移动位置作为动态磁力目标跨越缺口。"
+        },
+        {
+          "id": "route_main_mwapzvy3_1y",
+          "kind": "route_main",
+          "name": "观察巡逻位置并吸向移动守卫跨坑",
+          "x": 1240,
+          "y": 1040,
+          "w": 320,
+          "h": -280,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_1z",
+          "kind": "note",
+          "name": "B · Moving Anchor",
+          "x": 1320,
+          "y": 440,
+          "w": 380,
+          "h": 90,
+          "properties": {
+            "text": "2. 固定锚点变成会移动的目标：需要预测位置，把握时机；此外，基础的推拉操作也不能生疏。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_20",
+          "kind": "platform",
+          "name": "Safe Observation Platform",
+          "x": 1600,
+          "y": 1080,
+          "w": 1600,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": "短暂休息、恢复 Energy，并观察下一机关。"
+        },
+        {
+          "id": "platform_mwapzvy3_21",
+          "kind": "platform",
+          "name": "Area C · Periodic Switch Platform",
+          "x": 1800,
+          "y": 760,
+          "w": 440,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnetic_guard_mwapzvy3_22",
+          "kind": "magnetic_guard",
+          "name": "Periodic Switch Sentinel",
+          "x": 1960,
+          "y": 680,
+          "w": 80,
+          "h": 80,
+          "properties": {
+            "mass": 2.2,
+            "magnetic": true,
+            "patrolDistance": 500,
+            "range": 390,
+            "canBePushedOff": true
+          },
+          "notes": "其原始巡逻范围跨过压力板。"
+        },
+        {
+          "id": "pressure_plate_mwapzvy3_23",
+          "kind": "pressure_plate",
+          "name": "Periodic Pressure Plate",
+          "x": 2040,
+          "y": 760,
+          "w": 120,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": "守卫经过时周期性触发升降梯。"
+        },
+        {
+          "id": "elevator_mwapzvy3_24",
+          "kind": "elevator",
+          "name": "Observation Elevator",
+          "x": 2280,
+          "y": 1080,
+          "w": 280,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -480,
+            "speed": 125,
+            "activation": "while_pressed"
+          },
+          "notes": "玩家先观察节奏，再利用窗口上升。"
+        },
+        {
+          "id": "platform_mwapzvy3_25",
+          "kind": "platform",
+          "name": "Upper Checkpoint Platform",
+          "x": 2560,
+          "y": 600,
+          "w": 320,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_26",
+          "kind": "route_main",
+          "name": "利用守卫周期踩板的窗口乘梯",
+          "x": 3280,
+          "y": 1080,
+          "w": 200,
+          "h": -400,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_27",
+          "kind": "note",
+          "name": "C · Sentinel as Periodic Switch",
+          "x": 2200,
+          "y": 440,
+          "w": 390,
+          "h": 90,
+          "properties": {
+            "text": "4. 守卫踩板 → 电梯上升；离开 → 电梯下降，玩家首次发现守卫可以动态驱动升降梯"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwapzvy3_28",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint",
+          "x": 1680,
+          "y": 980,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "已理解周期机关后，进入主动重定位谜题。"
+        },
+        {
+          "id": "magnetic_guard_mwapzvy3_29",
+          "kind": "magnetic_guard",
+          "name": "Reposition Sentinel",
+          "x": 3080,
+          "y": 680,
+          "w": 86,
+          "h": 76,
+          "properties": {
+            "mass": 2.3,
+            "magnetic": true,
+            "patrolDistance": 260,
+            "range": 430,
+            "canBePushedOff": true
+          },
+          "notes": "玩家先可利用它取得星星，再将其推到下层孤立平台。"
+        },
+        {
+          "id": "collectible_mwapzvy3_2b",
+          "kind": "collectible",
+          "name": "Optional Sentinel Mastery Star",
+          "x": 3160,
+          "y": 320,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 200,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_bonus_mwapzvy3_2c",
+          "kind": "route_bonus",
+          "name": "保留守卫作为移动锚点取得星星",
+          "x": 4120,
+          "y": 560,
+          "w": 0,
+          "h": -160,
+          "properties": {
+            "purpose": "bonus"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwapzvy3_2d",
+          "kind": "platform",
+          "name": "Temporary Patrol Platform",
+          "x": 3320,
+          "y": 920,
+          "w": 480,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": "守卫被推落到这里后无法步行返回原巡逻区。"
+        },
+        {
+          "id": "pressure_plate_mwapzvy3_2e",
+          "kind": "pressure_plate",
+          "name": "Temporary Patrol Pressure Plate",
+          "x": 3400,
+          "y": 920,
+          "w": 160,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": "临时巡逻时周期踩板，控制最终升降梯。"
+        },
+        {
+          "id": "elevator_mwapzvy3_2f",
+          "kind": "elevator",
+          "name": "Final Timing Elevator",
+          "x": 3960,
+          "y": 760,
+          "w": 240,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -300,
+            "speed": 135,
+            "activation": "while_pressed"
+          },
+          "notes": "Plate 宽度与巡逻速度需保证足够上升窗口。"
+        },
+        {
+          "id": "platform_mwapzvy3_2g",
+          "kind": "platform",
+          "name": "Exit Platform",
+          "x": 4280,
+          "y": 720,
+          "w": 320,
+          "h": 120,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "exit_mwapzvy3_2h",
+          "kind": "exit",
+          "name": "Exit",
+          "x": 4440,
+          "y": 600,
+          "w": 75,
+          "h": 128,
+          "properties": {},
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_2i",
+          "kind": "route_main",
+          "name": "将守卫推落到孤立平台",
+          "x": 4240,
+          "y": 800,
+          "w": 80,
+          "h": 120,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwapzvy3_2j",
+          "kind": "route_main",
+          "name": "观察 Temporary Patrol 周期并乘最终电梯",
+          "x": 4840,
+          "y": 720,
+          "w": 120,
+          "h": -200,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwapzvy3_2k",
+          "kind": "note",
+          "name": "D · Reposition → Temporary Patrol",
+          "x": 3360,
+          "y": 1000,
+          "w": 430,
+          "h": 90,
+          "properties": {
+            "text": "6. 之前的第四步看过守卫可以驱动压力板，这里玩家拥有一块良好的受力墙，有机会将守卫轻松拉下平台来到下方带压力板的新区域。主动把守卫送到新区域，让它继续按规则工作，随后可以在右侧拿到最后一颗星星。这里玩家将首次学会守卫偏离平台后的新运动规律。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwazcefm_2p",
+          "kind": "checkpoint",
+          "name": "正式 Checkpoint 复制",
+          "x": 2680,
+          "y": 500,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true,
+            "restoresIntegrity": true,
+            "fullPuzzleReset": true
+          },
+          "notes": "已理解周期机关后，进入主动重定位谜题。"
+        },
+        {
+          "id": "platform_mwazcxg7_2q",
+          "kind": "platform",
+          "name": "Upper Checkpoint Platform 复制",
+          "x": 2880,
+          "y": 760,
+          "w": 480,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwazd8hr_2r",
+          "kind": "platform",
+          "name": "Upper Checkpoint Platform 复制 复制",
+          "x": 2960,
+          "y": 600,
+          "w": 400,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwazfrpu_2s",
+          "kind": "platform",
+          "name": "Upper Checkpoint Platform 复制 复制",
+          "x": 3440,
+          "y": 760,
+          "w": 520,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwazg1v3_2t",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 3440,
+          "y": 680,
+          "w": 20,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwazi7u5_2u",
+          "kind": "collectible",
+          "name": "Optional Sentinel Mastery Star 复制",
+          "x": 4040,
+          "y": 360,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 200,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwazs209_2v",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 2080,
+          "y": 800,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc1lvjk_1",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1760,
+          "y": 840,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "3. 用星星作为奖励，再次让玩家使用磁力吸引守卫升高自己"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc1otmd_2",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 3240,
+          "y": 200,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "5. 同样是利用守卫磁力，但是这次需要排斥而不是吸引守卫使自己上升到指定位置，让玩家彻底意识到只要不接触守卫，对方完全可以视为移动磁力锚点这个insight。"
+          },
+          "notes": ""
+        }
+      ],
+      "connections": [
+        {
+          "id": "link_mwapzvy3_2l",
+          "from": "pressure_plate_mwapzvy3_23",
+          "to": "elevator_mwapzvy3_24",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwapzvy3_2m",
+          "from": "pressure_plate_mwapzvy3_2e",
+          "to": "elevator_mwapzvy3_2f",
+          "action": "activate"
+        }
+      ],
+      "notes": "Purpose: turn the enemy into a predictable dynamic tool. Pacing = safe first encounter → moving-anchor traversal → rest → observe periodic switch → checkpoint → deliberately reposition a sentinel → optional high-risk mastery route → exit.\nDifficulty: 3/5. Sentinel damage stays constant; danger increases through pits, narrow platforms, timing and object behavior.\nGreybox checks required: patrol/alert reachability, magnetic interaction with sentinel mass, safe landing after moving-anchor traversal, temporary patrol recalculation, and final pressure-plate dwell time versus elevator travel time."
+    },
+    {
+      "id": "level_mwbgodbq_2",
+      "name": "Relay Spire",
+      "world": {
+        "width": 3500,
+        "height": 1300,
+        "grid": 40
+      },
+      "entities": [
+        {
+          "id": "platform_mwbgodbq_3",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 0,
+          "y": 1120,
+          "w": 1170,
+          "h": 140,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "pit_mwbgodbq_4",
+          "kind": "pit",
+          "name": "危险深坑",
+          "x": 1170,
+          "y": 1120,
+          "w": 2330,
+          "h": 180,
+          "properties": {
+            "hazard": "fall"
+          },
+          "notes": ""
+        },
+        {
+          "id": "player_start_mwbgodbq_5",
+          "kind": "player_start",
+          "name": "玩家起点",
+          "x": 170,
+          "y": 1044,
+          "w": 64,
+          "h": 76,
+          "properties": {
+            "energyCharges": 3
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwbgodbq_6",
+          "kind": "checkpoint",
+          "name": "检查点",
+          "x": 460,
+          "y": 1020,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwbgodbq_8",
+          "kind": "metal_crate",
+          "name": "金属货箱",
+          "x": 1040,
+          "y": 1040,
+          "w": 84,
+          "h": 84,
+          "properties": {
+            "mass": 3.4,
+            "magnetic": true,
+            "railBound": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "pressure_plate_mwbgodbq_9",
+          "kind": "pressure_plate",
+          "name": "压力板",
+          "x": 900,
+          "y": 1120,
+          "w": 100,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwbgodbq_a",
+          "kind": "elevator",
+          "name": "升降梯",
+          "x": 720,
+          "y": 1120,
+          "w": 160,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -278,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgodbq_b",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 1880,
+          "y": 680,
+          "w": 520,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgodbq_c",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 3000,
+          "y": 600,
+          "w": 480,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnetic_guard_mwbgodbq_d",
+          "kind": "magnetic_guard",
+          "name": "磁力守卫（小范围）",
+          "x": 1880,
+          "y": 600,
+          "w": 80,
+          "h": 80,
+          "properties": {
+            "mass": 2.5,
+            "magnetic": true,
+            "patrolDistance": 260,
+            "range": 450,
+            "canBePushedOff": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbgodbq_e",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 3160,
+          "y": 360,
+          "w": 58,
+          "h": 58,
+          "properties": {
+            "score": 200,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "exit_mwbgodbq_f",
+          "kind": "exit",
+          "name": "关卡终点",
+          "x": 3360,
+          "y": 480,
+          "w": 85,
+          "h": 130,
+          "properties": {},
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwbgodbq_g",
+          "kind": "route_main",
+          "name": "A:推落守卫",
+          "x": 1880,
+          "y": 680,
+          "w": -80,
+          "h": 280,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnetic_guard_mwbgodbq_h",
+          "kind": "magnetic_guard",
+          "name": "磁力守卫（大范围）",
+          "x": 1440,
+          "y": 320,
+          "w": 80,
+          "h": 80,
+          "properties": {
+            "mass": 2,
+            "magnetic": true,
+            "patrolDistance": 260,
+            "range": 320,
+            "canBePushedOff": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgodbq_i",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 1440,
+          "y": 400,
+          "w": 440,
+          "h": 20,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "route_main_mwbgodbq_j",
+          "kind": "route_main",
+          "name": "移动金属箱",
+          "x": 1040,
+          "y": 1080,
+          "w": -200,
+          "h": 0,
+          "properties": {
+            "purpose": "main"
+          },
+          "notes": ""
+        },
+        {
+          "id": "pressure_plate_mwbgodbq_k",
+          "kind": "pressure_plate",
+          "name": "压力板",
+          "x": 1840,
+          "y": 920,
+          "w": 120,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwbgodbq_l",
+          "kind": "elevator",
+          "name": "升降梯",
+          "x": 2800,
+          "y": 600,
+          "w": 200,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -220,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbgodbq_m",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 1440,
+          "y": 440,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbgodbq_n",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 1120,
+          "y": 1040,
+          "w": 40,
+          "h": 80,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "pressure_plate_mwbgodbq_o",
+          "kind": "pressure_plate",
+          "name": "压力板",
+          "x": 2120,
+          "y": 680,
+          "w": 120,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous",
+            "text": "7. 玩家上来之后，会发现墙很高上不去，这时候联想到右侧货箱，可以想到利用货箱垫脚爬上高墙，此外，玩家会发现这堵墙提供了绝佳的施力位置，可以顺势将左侧大范围守卫拉上升降梯，升降梯与平台之间有空隙，守卫不会回去，随后会随着下方小范围守卫松开压力板被送回，玩家可以选择将小范围守卫推下深渊放下大范围守卫并停下升降梯1；也可以不管，不过将来在"
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwbgodbq_p",
+          "kind": "elevator",
+          "name": "升降梯1",
+          "x": 1880,
+          "y": 680,
+          "w": 240,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -250,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "collectible_mwbgodbq_q",
+          "kind": "collectible",
+          "name": "奖励星星",
+          "x": 1960,
+          "y": 160,
+          "w": 54,
+          "h": 54,
+          "properties": {
+            "score": 100,
+            "optional": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgodbq_r",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 1480,
+          "y": 760,
+          "w": 280,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwbgodbq_s",
+          "kind": "metal_crate",
+          "name": "金属货箱1",
+          "x": 1680,
+          "y": 680,
+          "w": 84,
+          "h": 84,
+          "properties": {
+            "mass": 3,
+            "magnetic": true,
+            "railBound": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbgodbq_t",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 1560,
+          "y": 520,
+          "w": 40,
+          "h": 240,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "metal_crate_mwbgodbq_v",
+          "kind": "metal_crate",
+          "name": "金属货箱2",
+          "x": 2320,
+          "y": 600,
+          "w": 84,
+          "h": 84,
+          "properties": {
+            "mass": 3,
+            "magnetic": true,
+            "railBound": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgodbq_w",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 1760,
+          "y": 920,
+          "w": 200,
+          "h": 40,
+          "properties": {
+            "solid": true,
+            "text": "6. 玩家来到右侧检查点，无需之前的复杂操作。玩家可以选择继续向右，但是无法获得剩余两颗星星。第二颗星星位于高处，因此明显诱导玩家重新放下升降梯，并自己登上。于是玩家必须回到左侧，将货箱1推下深渊。随后升降梯会下降，小范围守卫会在片刻后回到升降梯，玩家面临用什么方式再次压住压力板的疑惑，这里将货箱2穿过守卫推下是做不到的，所以最终玩家还是将小范围守卫推下按住压力板，随后de"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbgodbq_x",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 1960,
+          "y": 270,
+          "w": 20,
+          "h": 160,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwbgodbq_z",
+          "kind": "checkpoint",
+          "name": "检查点 复制",
+          "x": 1640,
+          "y": 640,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbgveoe_11",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 2360,
+          "y": 960,
+          "w": 280,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbgvj1h_12",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 2360,
+          "y": 800,
+          "w": 40,
+          "h": 160,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbgvlzs_13",
+          "kind": "wall",
+          "name": "墙壁",
+          "x": 2600,
+          "y": 800,
+          "w": 40,
+          "h": 160,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "pressure_plate_mwbgz4a9_16",
+          "kind": "pressure_plate",
+          "name": "压力板",
+          "x": 2480,
+          "y": 960,
+          "w": 120,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wall_mwbh2qvd_17",
+          "kind": "wall",
+          "name": "墙壁 复制",
+          "x": 880,
+          "y": 840,
+          "w": 20,
+          "h": 280,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwbh4je7_18",
+          "kind": "elevator",
+          "name": "升降梯 复制",
+          "x": 1280,
+          "y": 840,
+          "w": 200,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -180,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "platform_mwbh9o0d_19",
+          "kind": "platform",
+          "name": "实体平台",
+          "x": 880,
+          "y": 840,
+          "w": 400,
+          "h": 40,
+          "properties": {
+            "solid": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "pressure_plate_mwbhcgun_1a",
+          "kind": "pressure_plate",
+          "name": "压力板",
+          "x": 1480,
+          "y": 760,
+          "w": 80,
+          "h": 20,
+          "properties": {
+            "triggerBy": "any_weight",
+            "activation": "continuous"
+          },
+          "notes": ""
+        },
+        {
+          "id": "elevator_mwbhmlkv_1b",
+          "kind": "elevator",
+          "name": "升降梯",
+          "x": 2640,
+          "y": 960,
+          "w": 160,
+          "h": 20,
+          "properties": {
+            "travelX": 0,
+            "travelY": -360,
+            "speed": 110,
+            "activation": "while_pressed"
+          },
+          "notes": ""
+        },
+        {
+          "id": "checkpoint_mwbhzu8p_1c",
+          "kind": "checkpoint",
+          "name": "检查点",
+          "x": 2280,
+          "y": 560,
+          "w": 38,
+          "h": 100,
+          "properties": {
+            "restoresEnergy": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnet_anchor_mwbipzby_1p",
+          "kind": "magnet_anchor",
+          "name": "固定磁铁",
+          "x": 1760,
+          "y": 440,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 450,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "magnet_anchor_mwbitbo7_1q",
+          "kind": "magnet_anchor",
+          "name": "固定磁铁",
+          "x": 2800,
+          "y": 280,
+          "w": 78,
+          "h": 78,
+          "properties": {
+            "range": 450,
+            "pole": "N",
+            "fixed": true
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc31ijf_b",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 920,
+          "y": 920,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "1. 开局复习一个隔墙操纵货箱，驱动自己升高"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc32il6_c",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1240,
+          "y": 720,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "2. 这里出现一个简单但是新鲜的台阶玩法，玩家站上台阶后，正好踩到压力板，升降梯升高成为第三级台阶"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc34008_d",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1320,
+          "y": 520,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "3. 玩家登上升高后的升降梯，会进入上方守卫的磁力范围，但是同时升降台也会开始下降。想要利用守卫的引力跨越右侧墙壁，就需要把握守卫巡逻时机，以及自己连续登上台阶的速度。\n同时，这里驱使玩家观察守卫，如果玩家细心，能发现这个磁力守卫巡逻范围相对于另一个大得多，这有助于玩家想到这个大范围守卫运下平台，动态驱动升降梯帮助玩家拿到最后一颗星星。\n这里玩家飞跃会正常获得第一颗星星作为第一个小难题的奖励。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc3auyl_e",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1560,
+          "y": 800,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "4. 这是一个安全的检查点，玩家不需要再次挑战前一个小难题"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc3c79v_f",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 1640,
+          "y": 560,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "5. 这里空间狭窄，但是空档稍宽，玩家可以选择堪堪跳过去，但是大概率会被近在咫尺的小范围巡逻守卫击落。更好的解法是推下箱子，升起右侧只在升降梯上巡逻的守卫，利用上方磁力锚点弥补失去货箱之后产生的高度差，飞跃空档。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc3gfl2_g",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2160,
+          "y": 480,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "6. 玩家来到右侧检查点，无需之前的复杂操作。玩家可以选择继续向右，但是无法获得剩余两颗星星。第二颗星星位于高处，因此明显诱导玩家重新放下升降梯，并自己登上。于是玩家必须回到左侧，将货箱1推下深渊。随后升降梯会下降，小范围守卫会间歇性踩压力板控制升降梯。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc3r81d_h",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2040,
+          "y": 280,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "7. 玩家上来之后，会发现墙很高上不去，这时候联想到右侧货箱，可以想到利用货箱垫脚爬上高墙，此外，玩家会发现这堵墙提供了绝佳的施力位置，可以顺势将左侧大范围守卫拉上升降梯，升降梯与平台之间有空隙，守卫不会回去，随后会随着下方小范围守卫松开压力板被送回，玩家可以选择将小范围守卫推下深渊放下大范围守卫并停下升降梯1，也可以不管，不过将来在最后一颗星星的时候可能需要等待更久的时机。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc3zw3m_i",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2360,
+          "y": 800,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "8. 玩家如果完全不看就直接从这里跳下来，会发现自己在这个坑里无法出去。但是我们就在左侧一步之遥设置了存档点，而且坑中没有危险，玩家可以在安全的坑中思考对策，并尝试右侧升降梯的作用，之后回档继续重新尝试。\n实际上这里已经将货箱2放在检查点和坑之间，诱导玩家将货箱2一起带下来，大范围守卫虽然也能被推下来，但是没有可以受力的地方，会非常困难，也很容易被揍死。货箱2明显是一个更好的选择。（此外，这里有难度分级，如果没有拿第二颗星星，那么货箱2的位置是非常显眼的，玩家会立即想到可以推下来，但是如果拿到了第二颗星，货箱2有可能会在升降梯上或者别的位置，玩家需要思考并想到货箱2）"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc44mrt_j",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2560,
+          "y": 680,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "9. 这里货箱可以被墙壁支撑，玩家可以用磁力把自己弹出来到右侧升降梯，随后再次使用磁力穿墙，将货箱拉到坑右侧的压力板上（和本关最开始复习的操作一致）\n之后玩家上升。"
+          },
+          "notes": ""
+        },
+        {
+          "id": "note_mwc44o60_k",
+          "kind": "note",
+          "name": "设计注释",
+          "x": 2920,
+          "y": 280,
+          "w": 240,
+          "h": 85,
+          "properties": {
+            "text": "10. 如果玩家对星星没有兴趣，可以直接通关，如果前面按照引导放下了大范围守卫，可以直接等待时机，在最高点弹射自己拿到星星。但是如果没有，则需要回档重置789的谜题，这也是在6之后不设计检查点的原因之一。"
+          },
+          "notes": ""
+        }
+      ],
+      "connections": [
+        {
+          "id": "link_mwbgodbq_10",
+          "from": "pressure_plate_mwbgodbq_9",
+          "to": "elevator_mwbgodbq_a",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwlih6f0_3",
+          "from": "elevator_mwbh4je7_18",
+          "to": "pressure_plate_mwbhcgun_1a",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwlii4ic_5",
+          "from": "pressure_plate_mwbgodbq_k",
+          "to": "elevator_mwbgodbq_p",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwliijz2_6",
+          "from": "pressure_plate_mwbgodbq_o",
+          "to": "elevator_mwbgodbq_l",
+          "action": "activate"
+        },
+        {
+          "id": "link_mwliio6h_7",
+          "from": "pressure_plate_mwbgz4a9_16",
+          "to": "elevator_mwbhmlkv_1b",
+          "action": "activate"
+        }
+      ],
+      "notes": "最终关：货箱压板->升降梯启动->固定磁铁上升->吸引守卫跨高台。A 推落守卫安全通关；B 利用惯性越过守卫，拿奖励星。"
+    }
+  ],
+  "exportInfo": {
+    "generatedAt": "2026-11-18T02:39:10.428Z",
+    "coordinateSystem": {
+      "origin": "top-left",
+      "xDirection": "right",
+      "yDirection": "down",
+      "unit": "px",
+      "position": "entity top-left; w/h dimensions; route w/h are destination offsets"
+    },
+    "meaning": "Each level has entities and directed connections. Elevator travelX/travelY offset is its movement from base position. No physics simulation is implied."
+  }
+}

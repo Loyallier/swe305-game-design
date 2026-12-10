@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="Magnetic Momentum 展示级 2D 关卡设计器：投资者展示模式与完整编辑模式合一，支持拖放编辑、JSON 与高清图片导出。" />
+  <title>Magnetic Momentum — Showcase Level Studio</title>
+  <style>
+:root{--bg:#0a1220;--panel:#101c2e;--panel2:#14233a;--line:#263b55;--muted:#8fa6c3;--ink:#e8f2ff;--accent:#69d0f0;--violet:#b49aff;--gold:#f8c46e;--green:#67d5aa;--danger:#f27d91;--shadow:0 12px 35px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:'DM Sans','Microsoft YaHei',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app-shell{height:100dvh;min-height:620px;display:grid;grid-template-columns:252px minmax(320px,1fr) 316px;grid-template-rows:70px minmax(0,1fr);overflow:hidden}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:0 22px;background:#0e1a2b;border-bottom:1px solid #273b55;z-index:10}
+.brand{display:flex;align-items:center;gap:13px;min-width:236px}.brand-mark{width:40px;height:40px;border:1px solid #2e6480;border-radius:11px;display:grid;place-items:center;font-size:24px;background:linear-gradient(150deg,#244867,#163d55);color:#86dfff;box-shadow:inset 0 1px #5191a4}.brand-text{display:flex;flex-direction:column;gap:3px}.brand-text strong{font:700 17px/1 'Space Grotesk',sans-serif;letter-spacing:.035em}.brand-text strong span{color:#76d7f2}.brand-text small{color:#728dab;font:600 9px/1 'Space Grotesk',sans-serif;letter-spacing:.14em}
+.top-center{display:flex;align-items:center;gap:9px;min-width:0;color:#7894b4;font-size:12px}.status-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#5bcaa6;box-shadow:0 0 10px #5bcaa655}.top-actions{display:flex;gap:9px;margin-left:auto}.top-btn,.subtle-btn,.outline-btn,.icon-btn,.tool-btn,.add-level,.dialog-close{border:1px solid #2d4561;background:#172840;border-radius:9px;transition:background .16s,border-color .16s,transform .16s}.top-btn{padding:11px 14px;font-weight:700;white-space:nowrap}.top-btn:hover,.subtle-btn:hover,.outline-btn:hover,.icon-btn:hover,.tool-btn:hover,.add-level:hover{background:#23415d;border-color:#47839a}.top-btn.primary{background:#67cae9;border-color:#67cae9;color:#09253a}.top-btn.primary:hover{background:#90e0f6}
+.palette-panel,.inspector-panel{background:#101c2e;min-height:0;display:flex;flex-direction:column;z-index:2}.palette-panel{border-right:1px solid var(--line)}.inspector-panel{border-left:1px solid var(--line)}.panel-heading{padding:22px 20px 11px;display:flex;align-items:center;justify-content:space-between}.eyebrow{color:#6385a4;font:700 10px/1 'Space Grotesk',sans-serif;letter-spacing:.14em}.panel-heading h2{font-size:18px;margin:7px 0 0;font-weight:700}.panel-counter,.small-icon{color:#6d9cb8;background:#182d43;border:1px solid #2a425b;border-radius:8px;padding:6px 9px}.panel-tip{margin:0 20px 13px;color:var(--muted);font-size:11px;line-height:1.65}.palette-scroll,.inspector-scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#38536e transparent;min-height:0}.palette-scroll{padding:0 13px 20px;flex:1}.group-title{padding:12px 8px 9px;margin-top:9px;border-top:1px solid #243952;display:flex;justify-content:space-between;align-items:center;color:#a3b8ce;letter-spacing:.06em;font-size:11px;font-weight:700}.group-title small{color:#58728d}.asset-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.asset{height:94px;padding:9px 7px;border:1px solid #294059;background:#17263b;border-radius:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;user-select:none;cursor:grab}.asset:hover,.asset.active{border-color:#65c5e0;background:#23405a}.asset:active{cursor:grabbing}.asset .swatch{height:43px;width:57px;border-radius:8px;display:grid;place-items:center;background:#203b53;color:#d7ebf8;font-size:24px}.asset .asset-name{font-weight:700;font-size:11px;line-height:1.2}.asset .asset-note{display:none}.palette-hint{padding:16px 18px;border-top:1px solid #293c54;background:#122138}.palette-hint strong{color:#cae5f8;font-size:12px}.palette-hint p{color:#7998b6;font-size:11px;line-height:1.65;margin:5px 0 0}
+.main-panel{min-width:0;min-height:0;display:grid;grid-template-rows:59px minmax(0,1fr) 67px;background:#0c1727}.workspace-toolbar{display:flex;align-items:center;gap:12px;padding:0 15px;background:#101c2e;border-bottom:1px solid #2a3d56;min-width:0}.tool-cluster{display:flex;gap:5px}.tool-btn{height:35px;padding:0 11px;border-color:transparent;background:transparent;white-space:nowrap;color:#a9bfd5}.tool-btn.active{background:#1e425d;border-color:#447b9d;color:#a4e8ff}.tool-btn:hover{background:#223b54}.icon-btn{width:35px;height:35px;font-size:19px;display:grid;place-items:center;background:transparent;border-color:transparent}.toolbar-divider{height:25px;width:1px;background:#314962}.toolbar-spacer{flex:1}.check-label{display:flex;align-items:center;gap:6px;color:#9db2cc;white-space:nowrap;font-size:11px}.check-label input{accent-color:#73d6f0}.zoom-value{min-width:45px;text-align:center;font:700 11px 'Space Grotesk'}.subtle-btn{padding:9px 11px;font-size:11px;white-space:nowrap;background:#172a40}
+.viewport-wrap{position:relative;min-height:0;overflow:hidden;background:#0b1524;touch-action:none}.viewport-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair}.viewport-wrap.selecting canvas{cursor:crosshair}.viewport-wrap.panning canvas{cursor:grab}.viewport-wrap.dragging canvas{cursor:grabbing}.viewport-wrap.box-selecting canvas{cursor:crosshair}.canvas-chips{pointer-events:none;position:absolute;top:15px;left:16px;display:flex;gap:7px}.canvas-chips span{background:#0d2135e6;border:1px solid #34516c;border-radius:7px;padding:8px 12px;color:#b7d7ef;font:700 10px 'Space Grotesk';letter-spacing:.04em}.canvas-chips span:first-child{color:#82dbf3}.canvas-chips #selectionChip{display:none;color:#bceeff;border-color:#4e829d;background:#183d52eb}.canvas-bottom{position:absolute;bottom:14px;left:15px;right:15px;display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}.floating-tip,.coords{background:#10253bdd;border:1px solid #2b4a62;border-radius:8px;padding:10px 12px;color:#9fbbd4;font-size:11px}.coords{font:600 11px 'Space Grotesk';white-space:nowrap}
+.levelbar{display:flex;align-items:center;gap:14px;background:#101d2f;border-top:1px solid #2b3c56;padding:0 17px;min-width:0}.levelbar-label{font:700 10px 'Space Grotesk';color:#6887a4;letter-spacing:.1em}.level-tabs{display:flex;gap:6px;min-width:0;overflow:auto;scrollbar-width:thin}.level-tab{border:1px solid #2e4560;border-radius:8px;background:#172940;color:#9fb6cf;padding:10px 12px;white-space:nowrap;font:700 11px 'Space Grotesk';max-width:180px;overflow:hidden;text-overflow:ellipsis}.level-tab.active{background:#24546b;color:#d9f7ff;border-color:#6cbbd3}.add-level{padding:10px;color:#9dd8ee;white-space:nowrap;border-style:dashed;font-weight:700;font-size:11px}.levelbar-right{margin-left:auto}
+.inspector-scroll{padding:10px 18px 20px;flex:1}.no-selection{text-align:center;margin:55px 14px;color:#8aa3bd}.no-selection .empty-icon{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 20px;border-radius:18px;background:#182e47;font-size:29px;color:#70bdd8}.no-selection strong{display:block;font-size:15px;color:#cadcec}.no-selection p{font-size:12px;line-height:1.7}.inspector-title{display:flex;align-items:center;gap:11px;border-bottom:1px solid #283c52;padding-bottom:15px;margin-bottom:16px}.inspector-icon{width:47px;height:47px;border-radius:10px;background:#1e3b52;display:grid;place-items:center;font-size:25px}.inspector-title strong{font-size:16px}.inspector-title small{display:block;font:600 11px 'Space Grotesk';color:#7e9bb8;margin-top:4px}.field-section{margin:18px 0}.field-section h3{color:#7596b4;letter-spacing:.08em;font-size:10px;margin:0 0 11px;text-transform:uppercase}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{color:#a4bad0;font-size:11px;font-weight:600}.field input,.field select,.field textarea{width:100%;border:1px solid #2c4963;border-radius:7px;background:#0c1b2b;color:#d8e9f7;padding:10px 9px;font-size:12px}.field textarea{resize:vertical;min-height:58px}.field input[type=checkbox]{width:auto;accent-color:#72d5f0}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field-note{font-size:11px;color:#708caa;line-height:1.6}.inspector-link{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#182b41;border:1px solid #304b65;border-radius:8px;padding:10px;margin-bottom:7px;font-size:11px}.inspector-link span{min-width:0;overflow:hidden;text-overflow:ellipsis}.tiny-danger{border:0;background:#453045;color:#ffc0c7;border-radius:6px;padding:3px 8px}.outline-btn{padding:10px 12px;background:#192c42;border-color:#335470;color:#bcecff;font-weight:700;width:100%}.inspector-help{padding:18px;border-top:1px solid #2a4057;background:#14243a}.help-head{font-weight:700;color:#b9d9ee}.inspector-help p{font-size:11px;line-height:1.7;color:#7f9bb5}.inspector-help button{margin-top:4px}
+.toast{position:fixed;z-index:100;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#255374;border:1px solid #78d2e8;border-radius:10px;padding:13px 20px;color:#ecfbff;box-shadow:var(--shadow);transition:opacity .2s,transform .2s;max-width:min(520px,90vw);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.export-dialog{border:1px solid #48627f;background:#111f32;color:var(--ink);border-radius:16px;padding:27px;width:min(820px,calc(100vw - 30px));max-height:85vh;box-shadow:0 35px 100px #000a}.export-dialog::backdrop{background:#020914bd}.dialog-top{display:flex;justify-content:space-between;gap:20px;align-items:start}.dialog-top h2{font-size:22px;margin:7px 0 0}.dialog-close{width:35px;height:35px;font-size:24px;display:grid;place-items:center}.export-dialog p{line-height:1.7;color:#94aec6;font-size:12px}.export-meta{display:flex;gap:8px;margin:15px 0}.export-meta span{background:#1e354c;border:1px solid #35536b;border-radius:7px;padding:7px 10px;color:#b3d2e8;font-size:11px}.json-preview{overflow:auto;background:#071321;border:1px solid #2f4560;border-radius:10px;padding:16px;max-height:310px;white-space:pre;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a5dff1}.dialog-actions{display:flex;justify-content:flex-end;gap:9px}
+.import-choices{display:grid;gap:10px;margin:18px 0 24px}.import-choice{display:flex;align-items:center;gap:13px;cursor:pointer;border:1px solid #355b71;background:#162d40;border-radius:11px;padding:14px}.import-choice input{accent-color:#76d8ed;flex:none}.import-choice span{display:flex;flex-direction:column;gap:5px}.import-choice strong{font-size:13px;color:#d1f3ff}.import-choice small{font-size:11px;color:#86abc1}.import-choice:has(input:checked){border-color:#69d0f0;background:#1e435a}.danger-choice{border-color:#4a3e51;background:#211d2d}.danger-choice strong{color:#e9bdc3}.danger-choice:has(input:checked){border-color:#ed91a2;background:#442c3c}
+.levelbar-right{display:flex;gap:7px}.danger-btn{color:#e9a9b3;border-color:#694155}.level-story-panel{margin:1px 16px 0;padding:11px 12px;border:1px solid #35536d;border-radius:10px;background:#152b3f;max-height:245px;overflow:auto;flex:none}.level-story-panel summary{cursor:pointer;color:#aee6fa;font-size:12px;font-weight:700}.level-story-content strong{display:block;margin:12px 0 6px;color:#f5d795;font-size:12px}.level-story-content p{white-space:pre-line;margin:0 0 4px;font-size:11px;line-height:1.68;color:#b0c9dc}
+@media(max-width:1250px){.app-shell{grid-template-columns:218px minmax(300px,1fr) 280px}.tool-btn span{display:none}.toolbar-divider{display:none}.palette-panel .asset{height:85px}.brand{min-width:215px}.top-center{display:none}.topbar{gap:8px}.check-label{font-size:0}.check-label input{margin:0}.levelbar-right{display:none}}
+@media(max-width:850px){.app-shell{grid-template-columns:180px minmax(200px,1fr);grid-template-rows:60px minmax(0,1fr)}.inspector-panel{display:none}.topbar{padding:0 10px}.brand{min-width:0}.brand-text small{display:none}.top-actions .top-btn span{display:none}.top-btn{padding:9px}.workspace-toolbar{gap:6px;padding:0 7px}.palette-scroll{padding:0 7px}.asset-list{grid-template-columns:1fr}.palette-hint{display:none}.levelbar{gap:7px;padding:0 7px}.floating-tip{display:none}}
+
+
+/* ===== SHOWCASE V2 — presentation-grade visual layer ===== */
+:root{
+  --bg:#050A11;--panel:#0A1420;--panel2:#0E1C2B;--line:#20344A;
+  --muted:#88A1B8;--ink:#F2F7FB;--accent:#5ED6F5;--violet:#A996FF;
+  --gold:#F4C66A;--green:#5DE0B0;--danger:#F16E7C;
+  --shadow:0 18px 55px rgba(0,0,0,.34)
+}
+body{
+  background:
+    radial-gradient(circle at 58% -15%,rgba(50,142,180,.13),transparent 38%),
+    linear-gradient(180deg,#050A11,#07101A);
+}
+.topbar{
+  height:auto;background:linear-gradient(180deg,rgba(9,21,34,.98),rgba(7,15,25,.98));
+  border-bottom:1px solid #1D354B;box-shadow:0 8px 30px rgba(0,0,0,.16)
+}
+.brand-mark{
+  border-color:#39728D;background:linear-gradient(145deg,#1C536D,#102D40);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 24px rgba(89,215,245,.11)
+}
+.brand-text strong{letter-spacing:.06em}.brand-text small{color:#67859E}
+.palette-panel,.inspector-panel{background:linear-gradient(180deg,#091521,#0A1725)}
+.main-panel{background:#07111C}
+.workspace-toolbar{background:#0A1623;border-color:#1D344A}
+.viewport-wrap{
+  background:#03070D;
+  box-shadow:inset 0 0 90px rgba(0,0,0,.38)
+}
+.levelbar{background:#07131F;border-color:#1A3044}
+.level-tab{
+  border-color:#213B51;background:#0C1A27;color:#8DAAC1;
+  letter-spacing:.03em
+}
+.level-tab.active{
+  background:linear-gradient(180deg,#143A4E,#102A3B);
+  color:#E7FAFF;border-color:#4EAFCB;box-shadow:0 0 18px rgba(94,214,245,.08)
+}
+.asset{background:#0D1D2B;border-color:#203A50}
+.asset:hover,.asset.active{background:#123047;border-color:#4FB8D4}
+.field input,.field select,.field textarea{background:#07131F;border-color:#24445B}
+.top-btn,.subtle-btn,.outline-btn,.icon-btn,.tool-btn,.add-level,.dialog-close{
+  border-color:#234158;background:#0E2030
+}
+.top-btn.primary{
+  background:linear-gradient(180deg,#6BDBF3,#4FC3E0);
+  border-color:#78E4FA;color:#062130;box-shadow:0 8px 24px rgba(55,188,222,.14)
+}
+
+/* Showcase text is in normal document flow, entirely outside the level image. */
+.showcase-hud{
+  display:none;
+  padding:17px 30px 15px;
+  background:#081521;
+  border-bottom:1px solid #1b3448;
+}
+.showcase-hud .hud-kicker{
+  margin:0 0 7px;
+  color:#87abc0;font:600 11px/1.25 system-ui,sans-serif;
+}
+.showcase-hud .hud-title{
+  margin:0;color:#f1f7fa;
+  font:700 clamp(22px,2.4vw,30px)/1.17 system-ui,sans-serif;
+  letter-spacing:0;
+}
+.showcase-hud .hud-focus{
+  margin:7px 0 3px;
+  color:#b6d8e4;font:600 14px/1.35 system-ui,sans-serif;
+}
+.showcase-hud .hud-desc{
+  margin:0;color:#9cb4c5;font:400 12px/1.45 system-ui,sans-serif;
+}
+.showcase-hud .hud-difficulty{
+  margin:7px 0 0;color:#819daf;font:400 11px/1.35 system-ui,sans-serif;
+}
+.showcase-legend{
+  display:none;
+  padding:9px 30px;
+  gap:12px 19px;flex-wrap:wrap;align-items:center;
+  background:#081521;border-top:1px solid #1b3448;
+}
+.showcase-legend span{
+  display:flex;align-items:center;gap:7px;
+  color:#94abbc;font:500 11px/1.2 system-ui,sans-serif;
+}
+.showcase-legend i{width:8px;height:8px;border-radius:50%;display:block;flex:none}
+@media(max-width:850px){
+  .showcase-hud{padding:12px 16px}
+  .showcase-hud .hud-title{font-size:22px}
+  .showcase-legend{padding:8px 16px;gap:8px 12px}
+  .showcase-legend span{font-size:10px}
+}
+
+/* Full-screen investor presentation mode. */
+body.showcase .app-shell{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr);
+}
+body.showcase .palette-panel,body.showcase .inspector-panel,body.showcase .workspace-toolbar{display:none}
+body.showcase .main-panel{
+  grid-column:1;grid-row:2;grid-template-rows:auto minmax(0,1fr) auto 62px;
+}
+body.showcase .levelbar{
+  justify-content:center;padding:0 22px;background:rgba(5,14,23,.98);
+  border-top-color:#173047
+}
+body.showcase .levelbar-label,body.showcase .add-level,body.showcase .levelbar-right{display:none}
+body.showcase .level-tabs{justify-content:center;max-width:100%}
+body.showcase .level-tab{padding:9px 16px;background:transparent;border-color:transparent}
+body.showcase .level-tab.active{
+  background:#102A3A;border-color:#2F718B;color:#EAFBFF
+}
+body.showcase .canvas-chips,body.showcase .canvas-bottom{display:none}
+body.showcase .showcase-hud{display:block}
+body.showcase .showcase-legend{display:flex}
+body.showcase #btnImport,body.showcase #btnExportJson{display:none}
+body.showcase .top-center{display:none}
+body.showcase .brand-text small{color:#638399}
+body.showcase .brand-text strong{font-size:16px}
+body.showcase .viewport-wrap canvas{cursor:grab}
+body.showcase .viewport-wrap:active canvas{cursor:grabbing}
+body.showcase .topbar{padding-left:24px;padding-right:24px}
+body.showcase .top-actions{gap:8px}
+body.showcase #btnShowcase{
+  background:#102C3D;border-color:#357A93;color:#CFF5FF
+}
+body.showcase #btnFullscreen{display:inline-flex}
+
+/* Edit mode keeps the original workflow but with a calmer, more professional surface. */
+#btnFullscreen{display:none}
+#annotationToggle{accent-color:#65D4F0}
+
+/* Temporary, text-free live demonstration. Controls stay outside the canvas. */
+.demo-actions{display:none;gap:8px;margin-left:auto;align-items:center}
+.demo-actions button{display:grid;place-items:center;width:38px;height:36px;font-size:20px;line-height:1;padding:0}
+body.demo .app-shell{grid-template-rows:48px minmax(0,1fr);min-height:0}
+body.demo .main-panel{grid-template-rows:minmax(0,1fr)}
+body.demo .showcase-hud,body.demo .showcase-legend,body.demo .levelbar,
+body.demo .brand,body.demo .top-center,body.demo .top-actions,body.demo .toast{display:none}
+body.demo .topbar{padding:0 12px;box-shadow:none;background:#08121d}
+body.demo .demo-actions{display:flex}
+body.demo .viewport-wrap canvas{cursor:default}
+body.demo .viewport-wrap.dragging canvas{cursor:grabbing}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div class="brand-text"><strong>MAGNETIC <span>MOMENTUM</span></strong><small>SHOWCASE LEVEL STUDIO · FINAL LAYOUT</small></div>
+      </div>
+      <div class="top-center"><span class="status-dot"></span><span id="projectStatus">正在读取共享布局…</span></div>
+      <div class="top-actions">
+        <button class="top-btn" id="btnShared" title="读取最新共享布局或同步修改">☁ <span>共享同步</span></button>
+        <button class="top-btn" id="btnShowcase" title="切换展示 / 编辑模式">✎ <span>编辑模式</span></button>
+        <button class="top-btn" id="btnDemo" title="临时动态演示 (D)">▷ <span>动态演示</span></button>
+        <button class="top-btn" id="btnFullscreen" title="全屏展示">⛶ <span>全屏</span></button>
+        <button class="top-btn" id="btnImport" title="导入之前导出的 JSON">↥ <span>导入 JSON</span></button>
+        <button class="top-btn" id="btnExportPng" title="下载当前关卡的高清图片">▧ <span>导出图片</span></button>
+        <button class="top-btn primary" id="btnExportJson" title="导出包含所有关卡和机关连接的 JSON">↓ <span>导出项目 JSON</span></button>
+      </div>
+      <div class="demo-actions" aria-label="动态演示控制">
+        <button class="top-btn" id="demoReset" title="恢复本关演示初始位置 (R)" aria-label="恢复本关演示初始位置">↻</button>
+        <button class="top-btn" id="demoFit" title="适应画布 (F)" aria-label="适应画布">⊡</button>
+        <button class="top-btn" id="demoFullscreen" title="切换全屏" aria-label="切换全屏">⛶</button>
+        <button class="top-btn" id="demoExit" title="退出动态演示并丢弃临时位置 (Esc)" aria-label="退出动态演示">×</button>
+      </div>
+    </header>
+
+    <aside class="palette-panel">
+      <div class="panel-heading"><div><span class="eyebrow">OBJECT LIBRARY</span><h2>素材工具箱</h2></div><span class="panel-counter" id="assetCount">14</span></div>
+      <p class="panel-tip">编辑模式：拖放物件、修改属性与坐标。展示模式只改变视觉表达，不修改关卡数据。</p>
+      <div class="palette-scroll" id="paletteGroups"></div>
+      <div class="palette-hint">
+        <strong>设计辅助标注</strong>
+        <p>路线与逻辑连线默认隐藏；需要检查设计逻辑时，可在工具栏临时开启。</p>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="workspace-toolbar">
+        <div class="tool-cluster" role="group" aria-label="画布工具">
+          <button class="tool-btn active" data-tool="select" title="选择 / 框选 / 整组移动 (V)">↖ <span>选择</span></button>
+          <button class="tool-btn" data-tool="pan" title="拖动画布 (H 或空格)">✥ <span>平移</span></button>
+          <button class="tool-btn" data-tool="link" title="建立机关连接">⌁ <span>连接机关</span></button>
+          <button class="tool-btn" data-tool="erase" title="点击对象删除">⌫ <span>擦除</span></button>
+        </div>
+        <span class="toolbar-divider"></span>
+        <div class="tool-cluster">
+          <button class="icon-btn" id="btnUndo" title="撤销 Ctrl+Z">↶</button>
+          <button class="icon-btn" id="btnRedo" title="重做 Ctrl+Y">↷</button>
+          <button class="icon-btn" id="btnDuplicate" title="复制选中对象 / 整组 Ctrl+D">⧉</button>
+          <button class="icon-btn" id="btnDelete" title="删除选中对象 / 整组 Delete">×</button>
+        </div>
+        <div class="toolbar-spacer"></div>
+        <label class="check-label"><input type="checkbox" id="snapToggle" checked /> <span>吸附网格</span></label>
+        <label class="check-label"><input type="checkbox" id="gridToggle" checked /> <span>显示网格</span></label>
+        <label class="check-label"><input type="checkbox" id="annotationToggle" /> <span>路线 / 连线</span></label>
+        <button class="icon-btn" id="btnZoomOut" title="缩小">−</button>
+        <span class="zoom-value" id="zoomText">100%</span>
+        <button class="icon-btn" id="btnZoomIn" title="放大">+</button>
+        <button class="subtle-btn" id="btnFit" title="完整显示当前关卡">适应画布</button>
+      </div>
+
+      <section class="showcase-hud" id="showcaseHud" aria-label="关卡概览">
+        <p class="hud-kicker" id="hudKicker">Level 01</p>
+        <h1 class="hud-title" id="hudTitle">Broken Transit Line</h1>
+        <h2 class="hud-focus" id="hudFocus">Motion Fundamentals</h2>
+        <p class="hud-desc" id="hudDesc">Motion fundamentals</p>
+        <p class="hud-difficulty" id="hudDifficulty">Difficulty 1 / 5</p>
+      </section>
+
+      <div class="viewport-wrap" id="viewport">
+        <canvas id="worldCanvas" aria-label="2D 关卡编辑画布"></canvas>
+        <div class="canvas-chips"><span id="levelChip">LEVEL 04 · RELAY SPIRE</span><span id="worldChip">3000 × 1200 px</span><span id="selectionChip" aria-live="polite"></span></div>
+        <div class="canvas-bottom">
+          <div class="floating-tip" id="modeHint">拖动空白处框选多个对象；Shift+点击加选；拖动任一已选对象整体移动</div>
+          <div class="coords" id="coords">X 0000 · Y 0000</div>
+        </div>
+      </div>
+      <div class="showcase-legend" aria-label="图例">
+          <span><i style="background:#B7A0FF;color:#B7A0FF"></i>MAGNETIC ANCHOR</span>
+          <span><i style="background:#F0B26D;color:#F0B26D"></i>CARGO</span>
+          <span><i style="background:#F47F95;color:#F47F95"></i>SENTINEL</span>
+          <span><i style="background:#F4CD71;color:#F4CD71"></i>PRESSURE PLATE</span>
+          <span><i style="background:#68D4A5;color:#68D4A5"></i>CHECKPOINT / EXIT</span>
+      </div>
+
+      <div class="levelbar">
+        <div class="levelbar-label">LEVELS</div>
+        <div class="level-tabs" id="levelTabs"></div>
+        <button class="add-level" id="btnAddLevel" title="添加空白关卡">+ 新关卡</button>
+        <button class="add-level" id="btnCloneLevel" title="复制当前关卡以尝试另一种布局">⧉ 复制本关</button>
+        <div class="levelbar-right"><button class="subtle-btn" id="btnResetLevel" title="恢复当前示例或清空新关卡">重置本关</button><button class="subtle-btn danger-btn" id="btnDeleteLevel" title="删除当前关卡（可撤销）">删除本关</button></div>
+      </div>
+    </main>
+
+    <aside class="inspector-panel">
+      <div class="panel-heading"><div><span class="eyebrow">PROPERTIES</span><h2>属性与逻辑</h2></div><span class="small-icon">⚙</span></div>
+      <details class="level-story-panel" open>
+        <summary>本关的设计意图</summary>
+        <div class="level-story-content"><strong id="storyTitle"></strong><p id="storyText"></p></div>
+      </details>
+      <div class="inspector-scroll" id="inspectorBody"></div>
+      <div class="inspector-help">
+        <div class="help-head">导出后如何继续讨论？</div>
+        <p>导出的 JSON 会保存所有关卡的世界尺寸、对象坐标、属性、连线和路线。把它上传到我们的对话，我就能读取布局并帮你检查解法。</p>
+        <button class="outline-btn" id="btnCopySummary">复制当前关卡摘要</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input id="fileInput" type="file" accept="application/json,.json" hidden />
+
+  <dialog class="export-dialog" id="syncDialog">
+    <div class="dialog-top"><div><span class="eyebrow">TEAM LAYOUT</span><h2>共享布局同步</h2></div><button class="dialog-close" id="closeSync" aria-label="关闭">×</button></div>
+    <p id="syncStatus" aria-live="polite">读取共享版本中…</p>
+    <p>组员可以直接查看、编辑和保存本地草稿，导出 JSON 交给组长。组长可用仅授权本网站仓库的短期 fine-grained GitHub token 同步正式 JSON。凭据仅保存在本页面内存，不写入本地存储、JSON、日志或仓库。请勿分享 token。</p>
+    <div class="field"><label for="syncToken">GitHub token（仅在需要同步时输入）</label><input id="syncToken" type="password" autocomplete="off" spellcheck="false" placeholder="仅当前会话使用" /></div>
+    <label class="check-label"><input type="checkbox" id="autoSync"/> 开启自动同步（编辑停止 10 秒后提交，默认关闭）</label>
+    <p>检测到他人更新时会停止同步，保留本地草稿。先导出草稿，再拉取最新版本并协调合并。GitHub Pages 为公开站点。</p>
+    <div class="dialog-actions" style="flex-wrap:wrap"><button class="top-btn" id="disconnectSync">断开授权</button><button class="top-btn" id="pullShared">拉取最新版</button><button class="top-btn primary" id="saveShared">立即同步到 GitHub</button></div>
+    <p><a href="https://github.com/Loyallier/swe305-game-design/blob/main/level-studio/layout.json" target="_blank" rel="noopener" style="color:#82dafa">在 GitHub 查看共享 JSON</a> · <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#82dafa">创建限权 token</a></p>
+  </dialog>
+
+  <dialog class="export-dialog" id="exportDialog">
+    <div class="dialog-top"><div><span class="eyebrow">PROJECT EXPORT</span><h2>导出可理解的布局文件</h2></div><button class="dialog-close" id="closeExport" aria-label="关闭">×</button></div>
+    <p>JSON 会包含所有关卡、实体 ID、位置与尺寸、磁力参数、电梯轨迹、机关连接和路线。它可以重新导入本编辑器，也可以直接上传给我继续分析。</p>
+    <div class="export-meta" id="exportMeta"></div>
+    <pre id="jsonPreview" class="json-preview"></pre>
+    <div class="dialog-actions"><button class="top-btn" id="btnCopyJson">复制 JSON</button><button class="top-btn primary" id="btnDownloadJson">下载 .json 文件</button></div>
+  </dialog>
+
+  <dialog class="export-dialog import-dialog" id="importDialog">
+    <div class="dialog-top"><div><span class="eyebrow">IMPORT LAYOUT</span><h2>导入关卡 JSON</h2></div><button class="dialog-close" id="closeImport" aria-label="关闭">×</button></div>
+    <p>默认只把文件里的关卡追加到当前项目，原有关卡和物体完全保留。导入的关卡会生成新 ID，机关连接关系仍然保持正确。</p>
+    <div class="export-meta" id="importMeta"></div>
+    <div class="import-choices">
+      <label class="import-choice"><input type="radio" name="importMode" value="append" checked /><span><strong>追加为新关卡（推荐）</strong><small>不会覆盖原有关卡；重名关卡自动加后缀</small></span></label>
+      <label class="import-choice danger-choice"><input type="radio" name="importMode" value="replace" /><span><strong>替换整个项目</strong><small>仅用于有意恢复完整备份，操作前会再次确认</small></span></label>
+    </div>
+    <div class="dialog-actions"><button class="top-btn" id="cancelImport">取消</button><button class="top-btn primary" id="confirmImport">导入关卡</button></div>
+  </dialog>
+
+  <script>
+/* Magnetic Level Studio — standalone browser-local schematic editor. */
+(async () => {
+  'use strict';
+
+  const STORAGE_KEY = 'mm-team-level-studio-draft-v1';
+  const FORMAT = 'magnetic-momentum-layout';
+  const VERSION = '2.0.0';
+  const PRESENTATION_META = {
+    'Level 1 — Broken Transit Line':{num:'01',focus:'MOTION FUNDAMENTALS',difficulty:'1 / 5',desc:'Attraction · repulsion · momentum · low-risk experimentation'},
+    'Level 2 — Cargo Terminal':{num:'02',focus:'ENVIRONMENTAL MANIPULATION',difficulty:'2 / 5',desc:'Cargo positioning · pressure switches · elevators · role before function'},
+    'Level 3 — Security Sector':{num:'03',focus:'DYNAMIC OBJECTS',difficulty:'3 / 5',desc:'Sentinel behavior · moving magnetic anchors · timing · temporary patrol'},
+    'Relay Spire':{num:'04',focus:'SYSTEMS INTEGRATION',difficulty:'4 / 5 · PEAK 5 / 5',desc:'Role exchange · multi-object state planning · dynamic timing'}
+  };
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('worldCanvas');
+  const viewport = $('viewport');
+  const ctx = canvas.getContext('2d');
+  const PALETTE = [
+    {name:'地形与移动', items:[
+      ['platform','实体平台','▰'],['oneway','单向平台','▬'],['wall','墙壁','▥'],['pit','深坑 / 危险','▤'],['rail','货箱轨道','═'],['elevator','升降梯','↕'],['retractable_bridge','伸缩桥梁','⇆']
+    ]},
+    {name:'磁力与机关', items:[
+      ['magnet_anchor','固定磁铁','⊙'],['metal_crate','金属货箱','▣'],['magnetic_guard','磁力守卫','◉'],['pressure_plate','压力板','▱'],['gate','机关门','▯']
+    ]},
+    {name:'玩家与关卡', items:[
+      ['player_start','玩家起点','◕'],['exit','终点 / 出口','⌂'],['checkpoint','检查点','⚑'],['collectible','奖励星星','★'],['note','文字注释','▤']
+    ]},
+    {name:'路径标注', items:[
+      ['route_main','主路线','↗'],['route_bonus','奖励路线','➚']
+    ]}
+  ];
+  const DEF = {
+    platform:{w:360,h:54,label:'实体平台',color:'#70859e',properties:{solid:true}},
+    oneway:{w:280,h:25,label:'单向平台',color:'#8daac7',properties:{solid:true}},
+    wall:{w:60,h:260,label:'墙壁',color:'#657b92',properties:{solid:true}},
+    pit:{w:380,h:120,label:'危险深坑',color:'#bb526a',properties:{hazard:'fall'}},
+    rail:{w:400,h:16,label:'水平轨道',color:'#e9ae67',properties:{axis:'horizontal'}},
+    elevator:{w:230,h:30,label:'升降梯',color:'#65d0b7',properties:{travelX:0,travelY:-220,speed:110,activation:'while_pressed'}},
+    retractable_bridge:{w:420,h:28,label:'伸缩桥梁',color:'#7ed6e8',properties:{startsExtended:true,retractsWithoutPower:true,retractionX:-420}},
+    magnet_anchor:{w:78,h:78,label:'固定磁铁',color:'#b29bff',properties:{range:450,pole:'N',fixed:true}},
+    metal_crate:{w:84,h:84,label:'金属货箱',color:'#eeb168',properties:{mass:3,magnetic:true,railBound:true}},
+    magnetic_guard:{w:86,h:76,label:'磁力守卫',color:'#f08799',properties:{mass:2,magnetic:true,patrolDistance:260,range:320,canBePushedOff:true}},
+    pressure_plate:{w:110,h:24,label:'压力板',color:'#eeca6a',properties:{triggerBy:'any_weight',activation:'continuous'}},
+    gate:{w:55,h:190,label:'机关门',color:'#69d7ac',properties:{startsOpen:false}},
+    player_start:{w:64,h:76,label:'玩家起点',color:'#74d0f3',properties:{energyCharges:3}},
+    exit:{w:75,h:128,label:'关卡终点',color:'#68d6a5',properties:{}},
+    checkpoint:{w:38,h:100,label:'检查点',color:'#67d7d0',properties:{restoresEnergy:true}},
+    collectible:{w:54,h:54,label:'奖励星星',color:'#ffc66d',properties:{score:100,optional:true}},
+    note:{w:240,h:85,label:'设计注释',color:'#f1da91',properties:{text:'在这里解释设计意图'}},
+    route_main:{w:300,h:-100,label:'主路线',color:'#82dafa',properties:{purpose:'main'}},
+    route_bonus:{w:300,h:-130,label:'奖励路线',color:'#ffcd72',properties:{purpose:'bonus'}}
+  };
+  const ROUTES = new Set(['route_main','route_bonus']);
+  const FLOOR_TYPES = new Set(['platform','oneway','wall','pit','rail','retractable_bridge']);
+  let idSequence = 0;
+  let showcaseMode = true;
+  // A completely separate in-memory scene. Never part of project or its undo history.
+  let demoLevel=null, demoReturn=null;
+  let showAnnotations = false;
+  function uid(prefix='object') { return `${prefix}_${Date.now().toString(36)}_${(++idSequence).toString(36)}`; }
+  function deep(o){ return JSON.parse(JSON.stringify(o)); }
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function makeEntity(kind,x,y,w,h,props={},name){
+    const df=DEF[kind]; return {id:uid(kind),kind,name:name||df.label,x,y,w:w??df.w,h:h??df.h,properties:{...deep(df.properties),...props},notes:''};
+  }
+  function makeLevel(id,name,width=3000,height=1200){ return {id,name,world:{width,height,grid:40},entities:[],connections:[],notes:''}; }
+  function add(l,kind,x,y,w,h,props,name){const e=makeEntity(kind,x,y,w,h,props,name);l.entities.push(e);return e;}
+  function connect(l,source,target,action='activate'){l.connections.push({id:uid('link'),from:source.id,to:target.id,action});}
+  function route(l,kind,x1,y1,x2,y2,name){add(l,kind,x1,y1,x2-x1,y2-y1,{},name||DEF[kind].label);}
+  function seedProject(){
+    const p={format:FORMAT,version:VERSION,project:{title:'Magnetic Momentum',description:'2D magnetic puzzle-platformer level concept',targetPlatform:'PC',engine:'Unity 2D'},rules:{controls:'A/D move, Space jump, mouse aim, left attract, right repel',magnetCharges:3,energyRecovery:'refill on safe ground',magnetTargeting:'single visible metallic target in range'},levels:[]};
+    const a=makeLevel('level_1','First Launch',2900,1200);
+    add(a,'platform',0,1000,650,100);add(a,'pit',650,1000,850,130);add(a,'platform',1500,1000,1400,100);
+    add(a,'player_start',160,924);add(a,'checkpoint',495,900);add(a,'magnet_anchor',1110,330,78,78,{range:580});add(a,'collectible',1570,690);add(a,'exit',2700,872);
+    route(a,'route_main',200,920,1110,410,'吸向锚点');route(a,'route_main',1140,435,1600,910,'飞向对岸');route(a,'route_bonus',1110,425,1580,690,'额外星星');
+    a.notes='教学：从固定磁铁获得动量；吸引后在越过锚点的位置排斥。';p.levels.push(a);
+
+    const b=makeLevel('level_2','Cargo Terminal',3200,1200);
+    add(b,'platform',0,1010,3200,110);add(b,'wall',500,780,58,230);add(b,'player_start',280,934);add(b,'checkpoint',140,910);
+    add(b,'rail',980,995,1350,16);add(b,'metal_crate',1210,924,84,84);const plate=add(b,'pressure_plate',2320,987,115,24);
+    const gate=add(b,'gate',2770,812,58,198);connect(b,plate,gate);
+    add(b,'platform',1760,610,590,30);add(b,'magnet_anchor',1950,350,78,78);add(b,'collectible',2170,540);add(b,'exit',3020,882);
+    route(b,'route_main',750,960,2250,960,'货箱推动方向');route(b,'route_bonus',1480,880,2160,545,'上层隐藏路线');
+    b.notes='核心：利用地形抵消反冲，把金属箱推到压力板；压力板持续开启出口。';p.levels.push(b);
+
+    const c=makeLevel('level_3','Security Corridor',3200,1200);
+    add(c,'platform',0,1010,3200,100);add(c,'platform',2000,660,620,28);add(c,'platform',1230,560,480,30);
+    add(c,'player_start',190,934);add(c,'checkpoint',380,910);add(c,'rail',1290,996,1200,16);
+    const guard=add(c,'magnetic_guard',1570,933,90,77,{patrolDistance:690,mass:2.2});add(c,'magnet_anchor',2380,405,78,78);
+    add(c,'collectible',2530,570);add(c,'exit',3020,882);
+    route(c,'route_main',670,955,2820,955,'击退守卫后的下层路线');route(c,'route_bonus',1550,900,2440,610,'利用守卫与磁铁进入高处');
+    c.notes='核心：守卫既是危险也是磁力目标。安全路线为推开守卫，奖励路线需精确空中操作。';p.levels.push(c);
+
+    const z=makeLevel('level_4','Relay Spire',3500,1300);
+    add(z,'platform',0,1120,1170,140);add(z,'pit',1170,1120,2330,180);
+    add(z,'player_start',170,1044);add(z,'checkpoint',460,1020);add(z,'rail',630,1104,520,16);
+    add(z,'metal_crate',760,1036,84,84,{mass:3.4});const pressure=add(z,'pressure_plate',1080,1095,110,25);
+    const lift=add(z,'elevator',1310,960,260,30,{travelY:-260,speed:110,activation:'while_pressed'});connect(z,pressure,lift);
+    add(z,'platform',1540,720,780,35);add(z,'platform',2560,620,940,42);
+    add(z,'magnet_anchor',1650,365,78,78,{range:520});const g=add(z,'magnetic_guard',2110,643,96,77,{patrolDistance:260,mass:2.5,range:450});
+    add(z,'collectible',2790,405,58,58,{score:200});add(z,'exit',3330,490,85,130);
+    route(z,'route_main',790,1040,1110,1040,'先移动货箱');route(z,'route_main',1130,1060,1430,915,'平台供电后起跳');route(z,'route_main',1470,890,1700,600,'利用固定锚点');
+    route(z,'route_main',1770,675,2110,630,'吸引磁力守卫跨台');route(z,'route_main',2200,645,2400,855,'A:推落守卫');
+    route(z,'route_bonus',2170,590,2820,420,'B:飞越守卫取得高分');
+    z.notes='最终关：货箱压板->升降梯启动->固定磁铁上升->吸引守卫跨高台。A 推落守卫安全通关；B 利用惯性越过守卫，拿奖励星。';p.levels.push(z);
+    return p;
+  }
+
+  function normalizeProject(candidate){
+    if(!candidate || !Array.isArray(candidate.levels)) throw new Error('缺少 levels 数组');
+    if(candidate.levels.length===0) throw new Error('项目至少需要一个关卡');
+    const out={...deep(candidate),format:FORMAT,version:VERSION,project:{title:'Magnetic Momentum',...(candidate.project||{})},rules:candidate.rules||{},levels:[]};
+    for(const raw of candidate.levels){
+      const l={...deep(raw),id:String(raw.id||uid('level')),name:String(raw.name||'Untitled Level'),world:{width:Math.max(800,Number(raw.world?.width)||3000),height:Math.max(500,Number(raw.world?.height)||1200),grid:Math.max(10,Number(raw.world?.grid)||40)},entities:[],connections:[],notes:String(raw.notes||'')};
+      for(const e of (raw.entities||raw.objects||[])){
+        if(!DEF[e.kind]) throw new Error('不支持的对象种类：'+e.kind);
+        const df=DEF[e.kind];l.entities.push({...deep(e),id:String(e.id||uid(e.kind)),kind:e.kind,name:String(e.name||df.label),x:Number(e.x)||0,y:Number(e.y)||0,w:Number(e.w??df.w),h:Number(e.h??df.h),properties:{...deep(df.properties),...(e.properties||{})},notes:String(e.notes||'')});
+      }
+      for(const c of (raw.connections||raw.links||[])){
+        if(c.from&&c.to)l.connections.push({...deep(c),id:String(c.id||uid('link')),from:String(c.from),to:String(c.to),action:String(c.action||'activate')});
+      }
+      out.levels.push(l);
+    }
+    return out;
+  }
+
+  let project, baseSha=null, baseState='', remoteConflict=false, sessionToken='', syncTimer=null, syncing=false, autoEnabled=false, statusText='正在读取共享布局…';
+  let activeIndex=0;
+  const API='https://api.github.com/repos/Loyallier/swe305-game-design/contents/level-studio/layout.json';
+  const BRANCH='main';
+  function status(message){statusText=message;$('projectStatus').textContent=message;$('syncStatus').textContent=message;$('btnShared').title=message;}
+  function isDirty(){return !!project&&JSON.stringify(project)!==baseState;}
+  function apiHeaders(token=''){return {'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(token?{'Authorization':'Bearer '+token}:{})};}
+  function fromBase64(value){return new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),x=>x.charCodeAt(0)));}
+  function toBase64(value){let str='';for(const byte of new TextEncoder().encode(value))str+=String.fromCharCode(byte);return btoa(str);}
+  async function readShared(token=''){
+    const response=await fetch(API+'?ref='+BRANCH,{headers:apiHeaders(token),cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(!response.ok)throw new Error('GitHub 读取失败（'+response.status+'）');
+    const data=await response.json();
+    if(data.type!=='file'||data.encoding!=='base64'||!data.sha)throw new Error('共享 JSON 响应不完整');
+    return {sha:data.sha,project:normalizeProject(JSON.parse(fromBase64(data.content)))};
+  }
+  function storeDraft(){try{if(isDirty()||remoteConflict)localStorage.setItem(STORAGE_KEY,JSON.stringify({baseSha,project}));else localStorage.removeItem(STORAGE_KEY);return true;}catch{return false;}}
+  function stopAuto(){autoEnabled=false;$('autoSync').checked=false;clearTimeout(syncTimer);}
+  function queueSync(){clearTimeout(syncTimer);if(autoEnabled&&sessionToken&&baseSha&&!remoteConflict&&isDirty()){syncTimer=setTimeout(()=>{if(pointer||syncing||demoLevel){queueSync();return;}syncRemote();},10000);}}
+  async function bootShared(){
+    let remote;
+    try{remote=await readShared();}catch(e){
+      const r=await fetch('./layout.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw new Error('无法读取共享布局');
+      remote={sha:null,project:normalizeProject(await r.json())};
+    }
+    project=remote.project;baseSha=remote.sha;baseState=JSON.stringify(project);
+    let draft=null;try{draft=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch{}
+    if(draft?.project){try{
+      const recovered=normalizeProject(draft.project);
+      if(JSON.stringify(recovered)!==baseState){project=recovered;remoteConflict=!draft.baseSha||draft.baseSha!==baseSha;baseSha=draft.baseSha||null;}
+    }catch{status('本地草稿无法恢复，请从备份导入');}}
+    activeIndex=0;
+    status(remoteConflict?'本地草稿已恢复 · 共享版本已变更，请先导出并拉取':isDirty()?'本地草稿已恢复 · 尚未同步':baseSha?'已读取 GitHub 最新共享布局':'已读取 Pages 布局 · 拉取 GitHub 版本后可同步');
+  }
+  async function pullLatest(){
+    if(syncing||demoLevel)return;
+    try{
+      const remote=await readShared(sessionToken);
+      if((isDirty()||remoteConflict)&&!confirm('拉取最新版本将替换当前本地草稿。请确认已导出需要保留的修改。继续？'))return;
+      const id=level()?.id;project=remote.project;baseSha=remote.sha;baseState=JSON.stringify(project);remoteConflict=false;undoStack=[];redoStack=[];
+      activeIndex=Math.max(0,project.levels.findIndex(l=>l.id===id));setSelection([]);routeStart=null;linkStart=null;storeDraft();renderTabs();renderInspector();updateButtons();fitView();status('已拉取 GitHub 最新共享布局');toast(statusText);
+    }catch(e){status(e.message+'；当前草稿保留');toast(statusText);}
+  }
+  async function syncRemote(){
+    if(syncing||demoLevel)return;
+    if(!sessionToken){stopAuto();status('请先输入有效的 GitHub token');return;}
+    if(remoteConflict||!baseSha){stopAuto();status('无法安全同步：请导出草稿并拉取最新共享版本');toast(statusText);return;}
+    if(!isDirty()){status('已是共享最新版本，无需提交');return;}
+    clearTimeout(syncTimer);syncing=true;const snapshot=deep(project),expected=baseSha;
+    status('正在提交共享 JSON…');
+    try{
+      const response=await fetch(API,{method:'PUT',headers:{...apiHeaders(sessionToken),'Content-Type':'application/json'},body:JSON.stringify({message:'Update shared Magnetic Momentum level layout',content:toBase64(JSON.stringify(snapshot,null,2)+'\n'),sha:expected,branch:BRANCH}),signal:AbortSignal.timeout(20000)});
+      if(response.status===409||response.status===422){remoteConflict=true;stopAuto();storeDraft();throw new Error('共享版本冲突或提交被拒绝；已停止自动同步');}
+      if(!response.ok){stopAuto();throw new Error('GitHub 提交失败（'+response.status+'）');}
+      const data=await response.json();if(!data.content?.sha)throw new Error('提交结果无法确认，请拉取版本核实');
+      baseSha=data.content.sha;baseState=JSON.stringify(snapshot);storeDraft();status(isDirty()?'上一次修改已提交；仍有本地新修改':'已同步到 GitHub · '+data.commit?.sha?.slice(0,8));toast(statusText);
+    }catch(e){stopAuto();storeDraft();status(e.message+'；草稿仍保留');toast(statusText);}
+    finally{syncing=false;queueSync();}
+  }
+  function bindShared(){
+    $('btnShared').addEventListener('click',()=>{$('syncToken').value='';$('syncStatus').textContent=statusText;$('syncDialog').showModal();});
+    $('closeSync').addEventListener('click',()=>$('syncDialog').close());
+    $('syncDialog').addEventListener('close',()=>$('syncToken').value='');
+    $('disconnectSync').addEventListener('click',()=>{sessionToken='';$('syncToken').value='';stopAuto();status(isDirty()?'已断开授权 · 本地草稿尚未同步':'已断开授权');});
+    $('pullShared').addEventListener('click',pullLatest);
+    $('saveShared').addEventListener('click',async()=>{const input=$('syncToken').value.trim();if(input){sessionToken=input;$('syncToken').value='';}autoEnabled=$('autoSync').checked&&!!sessionToken;await syncRemote();queueSync();});
+    $('autoSync').addEventListener('change',()=>{if(!$('autoSync').checked)stopAuto();else if(sessionToken){autoEnabled=true;queueSync();}});
+  }
+  let selectedId=null,selectedIds=new Set(),tool='select',routeStart=null,linkStart=null,hoverWorld=null,pendingImport=null;
+  let snapEnabled=true,gridEnabled=true,scale=.5,offsetX=40,offsetY=60;
+  let pointer=null,spaceDown=false,dragFromPalette=false;
+  let undoStack=[],redoStack=[];
+  let toastTimer=0;
+  function level(){return project.levels[activeIndex];}
+  function selected(){return level().entities.find(x=>x.id===selectedId)||null;}
+  function selectionEntities(){return level().entities.filter(e=>selectedIds.has(e.id));}
+  function entityById(id){return level().entities.find(x=>x.id===id)||null;}
+  function setSelection(ids=[],primary=null){
+    const allowed=new Set(level().entities.map(e=>e.id));
+    selectedIds=new Set([...ids].filter(id=>allowed.has(id)));
+    selectedId=primary&&selectedIds.has(primary)?primary:([...selectedIds][0]||null);
+    const chip=$('selectionChip');
+    if(chip){chip.style.display=selectedIds.size?'inline-block':'none';chip.textContent=`已选 ${selectedIds.size} 个对象`;}
+    updateButtons();
+  }
+  function selectableEntity(e){return (showAnnotations||!ROUTES.has(e.kind))&&(showcaseMode?e.kind!=='note':true);}
+  function intersectsMarquee(e,rect){
+    const b=entityBounds(e);
+    if(ROUTES.has(e.kind)){
+      // Liang–Barsky line clipping prevents distant diagonal routes being picked by an empty box.
+      const x0=e.x,y0=e.y,dx=e.w,dy=e.h;
+      let near=0,far=1;
+      for(const [p,q] of [[-dx,x0-rect.x],[dx,rect.x+rect.w-x0],[-dy,y0-rect.y],[dy,rect.y+rect.h-y0]]){
+        if(Math.abs(p)<1e-9){if(q<0)return false;continue;}
+        const t=q/p;
+        if(p<0)near=Math.max(near,t);else far=Math.min(far,t);
+        if(near>far)return false;
+      }
+      return true;
+    }
+    return b.x<=rect.x+rect.w&&b.x+b.w>=rect.x&&b.y<=rect.y+rect.h&&b.y+b.h>=rect.y;
+  }
+  function marqueeRect(a,b){return {x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(b.x-a.x),h:Math.abs(b.y-a.y)};}
+  function refreshSelection(){setSelection(selectedIds,selectedId);}
+  function remember(before){const after=JSON.stringify(project);if(after===before)return;undoStack.push(before);if(undoStack.length>75)undoStack.shift();redoStack=[];save();updateButtons();}
+  function save(){const ok=storeDraft();status(!ok?'本地保存失败，请导出 JSON':remoteConflict?'草稿已保存 · 共享版本冲突':isDirty()?'本地草稿已保存 · 尚未同步':'已与共享版本一致');queueSync();}
+  function toast(message){const e=$('toast');e.textContent=message;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2800);}
+  function snap(v){const step=level().world.grid;return snapEnabled?Math.round(v/step)*step:Math.round(v);}
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function worldAt(clientX,clientY){const r=canvas.getBoundingClientRect();return {x:(clientX-r.left-offsetX)/scale,y:(clientY-r.top-offsetY)/scale};}
+  function screenAt(x,y){return {x:x*scale+offsetX,y:y*scale+offsetY};}
+  function entityBounds(e){return {x:Math.min(e.x,e.x+e.w),y:Math.min(e.y,e.y+e.h),w:Math.abs(e.w),h:Math.abs(e.h)};}
+  function pointToSegment(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;if(!l)return Math.hypot(px-x1,py-y1);const t=clamp(((px-x1)*dx+(py-y1)*dy)/l,0,1);return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));}
+  function hitTest(pt){const es=level().entities;for(let i=es.length-1;i>=0;i--){const e=es[i];if(ROUTES.has(e.kind)&&!showAnnotations)continue;if(ROUTES.has(e.kind)){if(pointToSegment(pt.x,pt.y,e.x,e.y,e.x+e.w,e.y+e.h)<Math.max(16,12/scale))return e;}else{const b=entityBounds(e);if(pt.x>=b.x-4&&pt.x<=b.x+b.w+4&&pt.y>=b.y-4&&pt.y<=b.y+b.h+4)return e;}}return null;}
+  function handleAt(pt,e){if(!e)return null;const b=entityBounds(e);const hx=ROUTES.has(e.kind)?e.x+e.w:b.x+b.w,hy=ROUTES.has(e.kind)?e.y+e.h:b.y+b.h;return Math.hypot(pt.x-hx,pt.y-hy)<Math.max(15,12/scale)?'resize':null;}
+
+  const colors={bg:'#0a1a28',ground:'#536a7e',top:'#a6becd',anchor:'#b7a0ff',cargo:'#f0b26d',player:'#76d3f4',plate:'#f4cd71',guard:'#f47f95',green:'#68d4a5',teal:'#72ded6',bonus:'#ffd179',route:'#8adfff',danger:'#e36a82',deep:'#07101a',steel:'#23394b',glow:'#5ed6f5'};
+  function rounded(ctx,x,y,w,h,r,fill,stroke=null,sw=2){ctx.beginPath();ctx.roundRect(x,y,w,h,Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2)));if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=sw;ctx.strokeStyle=stroke;ctx.stroke();}}
+  function line(ctx,x1,y1,x2,y2,color,width=3,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);}
+  function arrow(ctx,x1,y1,x2,y2,color,width=5,dash=[]){line(ctx,x1,y1,x2,y2,color,width,dash);const a=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-15*Math.cos(a-.48),y2-15*Math.sin(a-.48));ctx.lineTo(x2-15*Math.cos(a+.48),y2-15*Math.sin(a+.48));ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  function label(ctx,str,x,y,color='#d4e8fa',size=20,align='center'){ctx.save();ctx.font=`600 ${size}px DM Sans, system-ui, sans-serif`;ctx.textAlign=align;ctx.textBaseline='top';ctx.lineWidth=4;ctx.strokeStyle='#102039';ctx.strokeText(str,x,y);ctx.fillStyle=color;ctx.fillText(str,x,y);ctx.restore();}
+  function starShape(ctx,x,y,r,color){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2===0?r:r*.46;const p=[x+Math.cos(a)*rr,y+Math.sin(a)*rr];if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);}ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff2cc';ctx.stroke();}
+
+  function seededTone(i){return ['#0c202c','#0b1d29','#102533','#0b1c28'][i%4];}
+  function drawIndustrialBackdrop(c,l){
+    const w=l.world.width,h=l.world.height,name=l.name||'';
+    const sky=c.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#08121c');sky.addColorStop(.48,'#0a1823');sky.addColorStop(1,'#08111a');
+    c.fillStyle=sky;c.fillRect(0,0,w,h);
+
+    // Distant atmospheric glow
+    const haze=c.createRadialGradient(w*.54,h*.42,10,w*.54,h*.42,w*.58);
+    haze.addColorStop(0,'rgba(58,140,173,.065)');haze.addColorStop(.6,'rgba(22,73,96,.025)');haze.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=haze;c.fillRect(0,0,w,h);
+
+    c.save();
+    // ceiling conduits / cable runs
+    c.globalAlpha=.18;
+    for(let yy=110;yy<Math.min(h*.32,360);yy+=84){
+      line(c,0,yy,w,yy,'#244459',3,[22,16]);
+      for(let xx=110+(yy%120);xx<w;xx+=420){
+        line(c,xx,yy,xx+55,yy+34,'#244459',2);
+        c.beginPath();c.arc(xx+58,yy+36,6,0,Math.PI*2);c.fillStyle='#31566c';c.fill();
+      }
+    }
+
+    // distant plant silhouettes
+    c.globalAlpha=.28;
+    for(let i=0,x=60;x<w+300;i++,x+=360){
+      const tw=150+(i%3)*48, top=h*(.36+(i%4)*.035), th=h-top;
+      c.fillStyle=seededTone(i);c.fillRect(x,top,tw,th);
+      c.fillStyle='#17384a';
+      for(let wy=top+38;wy<Math.min(h-90,top+280);wy+=52){
+        for(let wx=x+24;wx<x+tw-18;wx+=44)c.fillRect(wx,wy,18,9);
+      }
+      line(c,x+tw*.22,top,x+tw*.22,top-110-(i%3)*35,'#24495e',8);
+      line(c,x+tw*.22,top-110,x+tw*.78,top-110,'#24495e',6);
+    }
+
+    // level-specific large silhouettes
+    c.globalAlpha=.25;
+    if(name.includes('Broken Transit')){
+      // broken truss corridor and crane
+      line(c,w*.03,h*.56,w*.34,h*.32,'#31546a',15);
+      line(c,w*.34,h*.32,w*.48,h*.50,'#31546a',15);
+      for(let t=0;t<6;t++){
+        const x1=w*(.06+t*.06);line(c,x1,h*.54-t*20,x1+95,h*.43-t*5,'#213e52',7);
+      }
+      line(c,w*.72,h*.18,w*.72,h*.50,'#2b4d61',11);
+      line(c,w*.72,h*.18,w*.91,h*.18,'#2b4d61',9);
+      line(c,w*.84,h*.18,w*.84,h*.34,'#2b4d61',4);
+    }else if(name.includes('Cargo')){
+      // stacked cargo silhouettes + gantry crane
+      for(let row=0;row<3;row++)for(let col=0;col<5-row;col++){
+        const cw=145,ch=72,x=w*.08+col*160+row*60,y=h*.67-row*76;
+        rounded(c,x,y,cw,ch,8,'#102c3b','#21485c',3);
+        line(c,x+18,y+15,x+cw-18,y+15,'#1c4558',3);
+      }
+      line(c,w*.48,h*.20,w*.48,h*.70,'#31546a',13);
+      line(c,w*.48,h*.20,w*.90,h*.20,'#31546a',10);
+      line(c,w*.77,h*.20,w*.77,h*.48,'#31546a',5);
+      rounded(c,w*.74,h*.46,70,38,7,'#18384a','#31546a',3);
+    }else if(name.includes('Security')){
+      // surveillance pylons and security rails
+      for(let x=w*.12;x<w;x+=w*.22){
+        rounded(c,x,h*.31,86,h*.42,12,'#102735','#29495c',5);
+        c.beginPath();c.arc(x+43,h*.36,20,0,Math.PI*2);c.fillStyle='#183d50';c.fill();
+        c.beginPath();c.arc(x+43,h*.36,7,0,Math.PI*2);c.fillStyle='rgba(244,127,149,.55)';c.fill();
+      }
+      line(c,w*.02,h*.58,w*.97,h*.58,'#203e50',8,[34,18]);
+      line(c,w*.02,h*.64,w*.97,h*.64,'#203e50',4,[18,14]);
+    }else{
+      // Relay Spire: tall central relay ribs and vertical energy conduits
+      const cx=w*.60;
+      c.fillStyle='#102a39';c.fillRect(cx-150,h*.12,300,h*.72);
+      for(let yy=h*.18;yy<h*.78;yy+=120){
+        line(c,cx-210,yy,cx+210,yy,'#284b5e',8);
+        line(c,cx-210,yy,cx-150,yy+60,'#284b5e',6);
+        line(c,cx+210,yy,cx+150,yy+60,'#284b5e',6);
+      }
+      c.globalAlpha=.14;
+      line(c,cx-45,h*.08,cx-45,h*.84,'#5ed6f5',9);
+      line(c,cx+45,h*.08,cx+45,h*.84,'#9f8dff',9);
+      c.globalAlpha=.06;
+      c.beginPath();c.arc(cx,h*.33,260,0,Math.PI*2);c.strokeStyle='#6fdcf4';c.lineWidth=20;c.stroke();
+    }
+
+    // structural supports below gameplay platforms; purely visual, behind the collision geometry.
+    c.globalAlpha=.14;
+    const plats=l.entities.filter(e=>e.kind==='platform'&&e.w>210&&e.y<h*.92);
+    for(const p of plats){
+      const bottom=p.y+p.h, spacing=Math.max(180,Math.min(320,p.w/3));
+      let posts=[];
+      for(let px=p.x+35;px<p.x+p.w-20;px+=spacing)posts.push(px);
+      if(posts.length===0)posts=[p.x+p.w/2];
+      for(const px of posts){
+        line(c,px,bottom,px,Math.min(h,bottom+Math.max(180,h-bottom)),'#315166',8);
+      }
+      for(let j=0;j<posts.length-1;j++){
+        const x1=posts[j],x2=posts[j+1], y1=bottom+45, y2=Math.min(h-40,bottom+210);
+        line(c,x1,y1,x2,y2,'#254457',5);
+        line(c,x2,y1,x1,y2,'#254457',5);
+      }
+    }
+    c.restore();
+
+    // Subtle low fog / floor haze
+    const fog=c.createLinearGradient(0,h*.72,0,h);
+    fog.addColorStop(0,'rgba(5,11,17,0)');fog.addColorStop(1,'rgba(2,5,8,.58)');
+    c.fillStyle=fog;c.fillRect(0,h*.72,w,h*.28);
+  }
+
+  function drawEntity(ctx,e,drawLabels=true){
+    const {x,y,w,h,kind:k,properties:p}=e;
+    ctx.save();
+    if(k==='platform'||k==='wall'||k==='oneway'){
+      ctx.shadowColor='rgba(0,0,0,.34)';ctx.shadowBlur=showcaseMode?18:8;ctx.shadowOffsetY=showcaseMode?8:3;
+      const grad=ctx.createLinearGradient(x,y,x,y+h);grad.addColorStop(0,k==='oneway'?'#66859d':'#667f92');grad.addColorStop(1,k==='oneway'?'#3e5a70':'#3d5366');
+      rounded(ctx,x,y,w,h,k==='wall'?4:6,grad,'#a3b7ca',3);ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      line(ctx,x,y+3,x+w,y+3,colors.top,k==='oneway'?7:8);
+      if(k!=='oneway'){ctx.globalAlpha=.23;for(let xx=x+22;xx<x+w;xx+=65)line(ctx,xx,y+18,xx-18,Math.min(y+h-10,y+39),'#1f3854',3);}
+    } else if(k==='pit'){
+      rounded(ctx,x,y,w,h,3,'#251928','#a34a63',3);
+      ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.globalAlpha=.35;for(let xx=x-h;xx<x+w+h;xx+=37)line(ctx,xx,y+h,xx+h,y,'#c74c69',3);ctx.restore();
+      if(!demoLevel)label(ctx,'DANGER / PIT',x+w/2,y+Math.max(15,h/2-10),'#fa8a9a',21);
+    }else if(k==='rail'){
+      if(p.axis==='vertical'){
+        line(ctx,x+w/2,y,x+w/2,y+h,'#e5a86b',6);
+        for(let t=y;t<y+h;t+=43)line(ctx,x+1,t,x+w-1,t,'#e5a86b',4);
+      }else{
+        line(ctx,x,y+h/2,x+w,y+h/2,'#e5a86b',6);
+        for(let t=x;t<x+w;t+=43)line(ctx,t,y+1,t,y+h-1,'#e5a86b',4);
+      }
+    }else if(k==='elevator'){
+      const tx=Number(p.travelX)||0,ty=Number(p.travelY)||0,ex=x+tx,ey=y+ty;
+      if(!demoLevel&&Math.hypot(tx,ty)>1){
+         ctx.save();
+         if(showcaseMode){
+           // Guide rails + transparent end platform make the vertical travel distance legible.
+           if(Math.abs(ty)>=Math.abs(tx)*1.3){
+             const railInset=Math.min(24,w*.14);
+             line(ctx,x+railInset,y+h/2,ex+railInset,ey+h/2,'#68a9a3',3,[13,10]);
+             line(ctx,x+w-railInset,y+h/2,ex+w-railInset,ey+h/2,'#68a9a3',3,[13,10]);
+           }
+           ctx.globalAlpha=.58;
+           rounded(ctx,ex,ey,w,h,5,'#285b53','#91e6d4',4);
+           ctx.globalAlpha=1;
+           arrow(ctx,x+w/2,y+h/2,ex+w/2,ey+h/2,'#a0e8d5',3,[15,11]);
+         }else{
+           ctx.globalAlpha=.28;rounded(ctx,ex,ey,w,h,5,'#75e1ca','#baffee',3);
+           ctx.globalAlpha=1;arrow(ctx,x+w/2,y+h/2,ex+w/2,ey+h/2,'#76dbc4',4,[15,9]);
+         }
+         ctx.restore();
+       }
+      rounded(ctx,x,y,w,h,6,'#2d8c7f','#79f1d0',5);line(ctx,x+9,y+6,x+w-9,y+6,'#b4ffe8',5);
+    }else if(k==='retractable_bridge'){
+      if(!demoLevel){ctx.globalAlpha=.23;rounded(ctx,x+(Number(p.retractionX)||0),y,w,h,5,'#4b8997','#a9eefa',3);ctx.globalAlpha=1;}
+      rounded(ctx,x,y,w,h,5,'#327686','#98eafb',4);
+      for(let xx=x+16;xx<x+w-8;xx+=46)line(ctx,xx,y+6,xx+18,y+h-6,'#72b9ca',3);
+    }else if(k==='magnet_anchor'){
+      const cx=x+w/2,cy=y+h/2,rr=Math.min(w,h)*.45;
+      ctx.shadowColor='rgba(183,160,255,.48)';ctx.shadowBlur=showcaseMode?28:10;
+      ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.fillStyle='#7261b9';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#d5caff';ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,cy,rr*.38,0,Math.PI*2);ctx.fillStyle='#e6deff';ctx.fill();ctx.shadowBlur=0;if(!demoLevel)label(ctx,p.pole||'N',cx,cy-rr*.25,'#543d92',26);
+    }else if(k==='metal_crate'){
+      ctx.shadowColor='rgba(240,178,109,.18)';ctx.shadowBlur=showcaseMode?16:6;rounded(ctx,x,y,w,h,7,'#d99655','#ffdaaa',4);ctx.shadowBlur=0;line(ctx,x+13,y+12,x+w-13,y+h-12,'#ad6f3d',7);line(ctx,x+w-13,y+12,x+13,y+h-12,'#ad6f3d',7);
+    }else if(k==='magnetic_guard'){
+      if(p.patrolDistance&&!showcaseMode){arrow(ctx,x+w/2,y+h+14,x+w/2+Number(p.patrolDistance),y+h+14,'#b76f83',3,[12,12]);}
+      ctx.shadowColor='rgba(244,127,149,.22)';ctx.shadowBlur=showcaseMode?18:6;rounded(ctx,x+4,y+14,w-8,h-17,Math.min(31,h/2),'#923c50','#f68ba0',5);ctx.shadowBlur=0;
+      rounded(ctx,x+w*.27,y+h*.40,w*.46,h*.20,9,'#ffb2bf');
+      ctx.beginPath();ctx.arc(x+w*.5,y+h*.49,6,0,Math.PI*2);ctx.fillStyle='#743043';ctx.fill();line(ctx,x+w/2,y+14,x+w/2,y,'#f68ba0',4);
+      ctx.beginPath();ctx.arc(x+w/2,y,7,0,Math.PI*2);ctx.fillStyle='#ffc5cd';ctx.fill();
+    }else if(k==='pressure_plate'){
+      rounded(ctx,x,y,w,h,6,'#b98e4b','#ffe1a2',3);rounded(ctx,x+9,y+2,w-18,Math.max(5,h*.38),3,colors.plate);
+    }else if(k==='gate'){
+      rounded(ctx,x,y,w,h,7,'#204b44',colors.green,6);for(let yy=y+15;yy<y+h;yy+=30)line(ctx,x+8,yy,x+w-8,yy,'#44987d',3);
+    }else if(k==='player_start'){
+      const cx=x+w/2,cy=y+h/2;ctx.beginPath();ctx.arc(cx,cy,Math.min(w,h)*.46,0,Math.PI*2);ctx.fillStyle='#64bce5';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#d7faff';ctx.stroke();
+      rounded(ctx,cx-18,cy-11,36,19,8,'#2d718e');ctx.beginPath();ctx.arc(cx-8,cy-2,4,0,Math.PI*2);ctx.arc(cx+8,cy-2,4,0,Math.PI*2);ctx.fillStyle='#e4faff';ctx.fill();
+    }else if(k==='exit'){
+      rounded(ctx,x,y,w,h,8,'#214c43',colors.green,6);ctx.beginPath();ctx.arc(x+w*.72,y+h*.52,5,0,Math.PI*2);ctx.fillStyle='#f8eab5';ctx.fill();
+    }else if(k==='checkpoint'){
+      line(ctx,x+w*.20,y,x+w*.20,y+h,'#b9e9e6',5);ctx.beginPath();ctx.moveTo(x+w*.20,y);ctx.lineTo(x+w*1.5,y+h*.17);ctx.lineTo(x+w*.20,y+h*.35);ctx.closePath();ctx.fillStyle=colors.teal;ctx.fill();
+    }else if(k==='collectible'){
+      starShape(ctx,x+w/2,y+h/2,Math.min(w,h)*.48,colors.bonus);
+    }else if(k==='note'){
+      rounded(ctx,x,y,w,h,10,'#3a4147','#f3d88f',3);ctx.fillStyle='#ffe6a5';ctx.font='600 18px system-ui';const words=String(p.text||e.name).slice(0,75);ctx.fillText(words.slice(0,20),x+12,y+26);if(words.length>20)ctx.fillText(words.slice(20,40),x+12,y+52);
+    }
+    if(drawLabels && !ROUTES.has(k)&&k!=='pit'&&k!=='rail'){
+      const labelY=(k==='checkpoint')?y+h+5:((k==='magnet_anchor'||k==='collectible')?y+h+7:y-30);
+      label(ctx,e.name,x+w/2,labelY,k==='magnetic_guard'?'#ffc3c9':'#c0d6e9',Math.max(19,Math.min(24,18+Math.abs(w)/120)));
+    }
+    ctx.restore();
+  }
+
+  function drawScene(target,viewW,viewH,l,opt){
+    const {sc,ox,oy,dpr=1,labels=true,grid=true,selection=false}=opt;
+    target.setTransform(dpr,0,0,dpr,0,0);target.fillStyle='#091422';target.fillRect(0,0,viewW,viewH);
+    target.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+    const ww=l.world.width,hh=l.world.height,g=l.world.grid;
+    if(!demoLevel)drawIndustrialBackdrop(target,l);
+    if(grid){
+      const x0=Math.max(0,Math.floor((-ox/sc)/g)*g),x1=Math.min(ww,(-ox+viewW)/sc+g);
+      const y0=Math.max(0,Math.floor((-oy/sc)/g)*g),y1=Math.min(hh,(-oy+viewH)/sc+g);
+      for(let x=x0;x<=x1;x+=g)line(target,x,Math.max(0,y0),x,Math.min(hh,y1),x%(g*5)===0?'#2d4560':'#22374e',x%(g*5)===0?2:1);
+      for(let y=y0;y<=y1;y+=g)line(target,Math.max(0,x0),y,Math.min(ww,x1),y,y%(g*5)===0?'#2d4560':'#22374e',y%(g*5)===0?2:1);
+    }
+    if(!demoLevel){target.strokeStyle='#65819d';target.lineWidth=5;target.strokeRect(0,0,ww,hh);}
+    // Intent routes are annotations, never colliders.
+    if(!demoLevel&&showAnnotations)for(const e of l.entities.filter(x=>ROUTES.has(x.kind))){const col=e.kind==='route_main'?colors.route:colors.bonus;arrow(target,e.x,e.y,e.x+e.w,e.y+e.h,col,6,[17,13]);if(labels&&sc>.35)label(target,e.name,e.x+e.w*.5,e.y+e.h*.5-37,col,21);}
+    // Directed action graph: pressure plate -> lift / gate.
+    if(!demoLevel&&showAnnotations)for(const c of l.connections){const a=l.entities.find(x=>x.id===c.from),b=l.entities.find(x=>x.id===c.to);if(!a||!b)continue;const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;target.save();target.beginPath();target.moveTo(ax,ay);target.quadraticCurveTo((ax+bx)/2,Math.min(ay,by)-95,bx,by);target.lineWidth=4;target.setLineDash([12,11]);target.strokeStyle='#8bd6a8';target.stroke();target.restore();}
+    for(const e of l.entities.filter(x=>!ROUTES.has(x.kind)&&x.kind!=='note'&&FLOOR_TYPES.has(x.kind)))drawEntity(target,e,labels&&sc>.45);
+    for(const e of l.entities.filter(x=>!ROUTES.has(x.kind)&&x.kind!=='note'&&!FLOOR_TYPES.has(x.kind)))drawEntity(target,e,labels&&sc>.45);
+    if(!showcaseMode)for(const e of l.entities.filter(x=>x.kind==='note'))drawEntity(target,e,labels&&sc>.45);
+    if(selection&&selectedIds.size){
+      const chosen=l.entities.filter(e=>selectedIds.has(e.id));
+      target.save();target.setLineDash([10/sc,7/sc]);target.strokeStyle='#9deaff';target.lineWidth=2.5/sc;
+      for(const e of chosen){const b=entityBounds(e);target.strokeRect(b.x-5/sc,b.y-5/sc,b.w+10/sc,b.h+10/sc);}
+      if(chosen.length>1){
+        const minX=Math.min(...chosen.map(e=>entityBounds(e).x)),minY=Math.min(...chosen.map(e=>entityBounds(e).y));
+        const maxX=Math.max(...chosen.map(e=>{const b=entityBounds(e);return b.x+b.w;}));
+        const maxY=Math.max(...chosen.map(e=>{const b=entityBounds(e);return b.y+b.h;}));
+        target.setLineDash([15/sc,9/sc]);target.strokeStyle='#69cde18e';target.lineWidth=2/sc;
+        target.strokeRect(minX-13/sc,minY-13/sc,maxX-minX+26/sc,maxY-minY+26/sc);
+      }else{
+        const e=chosen[0],b=entityBounds(e),hx=ROUTES.has(e.kind)?e.x+e.w:b.x+b.w,hy=ROUTES.has(e.kind)?e.y+e.h:b.y+b.h,sz=12/sc;
+        target.setLineDash([]);rounded(target,hx-sz/2,hy-sz/2,sz,sz,2/sc,'#e2faff','#2a87aa',2/sc);
+        if(['magnet_anchor','magnetic_guard'].includes(e.kind)&&e.properties.range){target.setLineDash([14/sc,12/sc]);target.strokeStyle='#a99afa88';target.lineWidth=2/sc;target.beginPath();target.arc(e.x+e.w/2,e.y+e.h/2,Number(e.properties.range),0,Math.PI*2);target.stroke();}
+      }
+      target.restore();
+    }
+    target.setTransform(1,0,0,1,0,0);
+  }
+
+  // When zoomed out, world-space text becomes unreadably small. Keep stage notes
+  // at a fixed on-screen size so the intended sequence is still visible.
+  function drawStageLabels(){
+    if(showcaseMode||!showAnnotations||scale>=.55)return;
+    ctx.save();const pixelRatio=window.devicePixelRatio||1;
+    ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+    ctx.font='700 12px system-ui, sans-serif';
+    for(const e of level().entities.filter(e=>e.kind==='note')){
+      const p=screenAt(e.x+e.w/2,e.y+e.h/2);
+      if(p.x<-150||p.x>canvasWidth+150||p.y<-20||p.y>canvasHeight+20)continue;
+      const content=String(e.properties?.text||e.name).slice(0,21);
+      const width=Math.min(260,ctx.measureText(content).width+24);
+      rounded(ctx,p.x-width/2,p.y-17,width,34,8,'#293f50e8','#dfc67b',1.5);
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f8e4a9';
+      ctx.fillText(content,p.x,p.y,Math.max(45,width-15));
+    }
+    ctx.restore();
+  }
+
+  let canvasWidth=0,canvasHeight=0;
+  function render(){
+    if(!canvasWidth||!canvasHeight)return;
+    drawScene(ctx,canvasWidth,canvasHeight,demoLevel||level(),{sc:scale,ox:offsetX,oy:offsetY,dpr:window.devicePixelRatio||1,grid:showcaseMode?false:gridEnabled,labels:!showcaseMode,selection:!showcaseMode});
+    if(demoLevel)return;
+    drawStageLabels();
+    if(pointer?.mode==='marquee'&&pointer.current){
+      const a=screenAt(pointer.startX,pointer.startY),b=screenAt(pointer.current.x,pointer.current.y);
+      const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(b.x-a.x),h=Math.abs(b.y-a.y);
+      ctx.save();ctx.setTransform(window.devicePixelRatio||1,0,0,window.devicePixelRatio||1,0,0);
+      ctx.fillStyle='rgba(105,208,240,.12)';ctx.fillRect(x,y,w,h);
+      ctx.setLineDash([7,5]);ctx.strokeStyle='#9deaff';ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,h);ctx.restore();
+    }
+    if(hoverWorld&&tool.startsWith('place:')){
+      const kind=tool.slice(6),df=DEF[kind];if(df){const p={x:snap(hoverWorld.x-df.w/2),y:snap(hoverWorld.y-df.h/2),w:df.w,h:df.h};ctx.save();ctx.setTransform(window.devicePixelRatio*scale,0,0,window.devicePixelRatio*scale,window.devicePixelRatio*offsetX,window.devicePixelRatio*offsetY);ctx.globalAlpha=.5;drawEntity(ctx,{...p,kind,name:df.label,properties:df.properties},false);ctx.restore();}
+    }
+    if(routeStart&&hoverWorld&&ROUTES.has(tool)){
+      ctx.save();ctx.setTransform(window.devicePixelRatio*scale,0,0,window.devicePixelRatio*scale,window.devicePixelRatio*offsetX,window.devicePixelRatio*offsetY);arrow(ctx,routeStart.x,routeStart.y,hoverWorld.x,hoverWorld.y,tool==='route_main'?colors.route:colors.bonus,5,[12,9]);ctx.restore();
+    }
+    if(linkStart&&hoverWorld&&tool==='link'){
+      const from=entityById(linkStart);if(from){ctx.save();ctx.setTransform(window.devicePixelRatio*scale,0,0,window.devicePixelRatio*scale,window.devicePixelRatio*offsetX,window.devicePixelRatio*offsetY);arrow(ctx,from.x+from.w/2,from.y+from.h/2,hoverWorld.x,hoverWorld.y,'#91d6a6',4,[13,9]);ctx.restore();}
+    }
+  }
+  function resizeCanvas(){const r=viewport.getBoundingClientRect();canvasWidth=Math.max(1,r.width);canvasHeight=Math.max(1,r.height);const pr=window.devicePixelRatio||1;canvas.width=Math.round(canvasWidth*pr);canvas.height=Math.round(canvasHeight*pr);render();}
+  function fitView(){const l=level(),margin=45;scale=Math.min((canvasWidth-2*margin)/l.world.width,(canvasHeight-2*margin)/l.world.height);scale=clamp(scale,.15,2.5);offsetX=(canvasWidth-l.world.width*scale)/2;offsetY=(canvasHeight-l.world.height*scale)/2;updateZoom();render();}
+  function zoomAt(factor,clientX=canvasWidth/2,clientY=canvasHeight/2){const anchorX=(clientX-offsetX)/scale,anchorY=(clientY-offsetY)/scale;scale=clamp(scale*factor,.16,3);offsetX=clientX-anchorX*scale;offsetY=clientY-anchorY*scale;updateZoom();render();}
+  function updateZoom(){$('zoomText').textContent=Math.round(scale*100)+'%';}
+  function updateButtons(){$('btnUndo').disabled=!undoStack.length;$('btnRedo').disabled=!redoStack.length;$('btnDuplicate').disabled=!selectedIds.size;$('btnDelete').disabled=!selectedIds.size;}
+  function setTool(next){tool=next;routeStart=null;linkStart=null;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===next));document.querySelectorAll('.asset').forEach(b=>b.classList.toggle('active',next===`place:${b.dataset.kind}`||next===b.dataset.kind));viewport.classList.toggle('panning',next==='pan');viewport.classList.toggle('selecting',next==='select');const hints={select:'拖动空白处框选 · Shift+点击加选/取消 · 拖动选中对象整体移动 · Ctrl+A 全选',pan:'按住鼠标拖动画布；滚轮平移；Ctrl+滚轮缩放',link:'先点击压力板，再点击升降梯或门，建立触发关系',erase:'点击要删除的对象；可随时按 Esc 回到选择'};$('modeHint').textContent=hints[next]||(ROUTES.has(next)?'依次点击路线起点和终点；可以多画几段连接起来':'在画布点击放置素材；按 Esc 结束放置');render();}
+  function place(kind,pt){const before=JSON.stringify(project);const df=DEF[kind];if(!df)return;const x=clamp(snap(pt.x-df.w/2),0,Math.max(0,level().world.width-df.w));const y=clamp(snap(pt.y-df.h/2),0,Math.max(0,level().world.height-df.h));const e=add(level(),kind,x,y);setSelection([e.id],e.id);remember(before);renderInspector();render();toast(`已放置：${df.label}`);}
+  function removeSelected(){
+    if(!selectedIds.size)return;
+    const before=JSON.stringify(project),ids=new Set(selectedIds),count=ids.size;
+    level().entities=level().entities.filter(e=>!ids.has(e.id));
+    level().connections=level().connections.filter(c=>!ids.has(c.from)&&!ids.has(c.to));
+    setSelection([]);remember(before);renderInspector();render();toast(`已删除 ${count} 个对象`);
+  }
+  function duplicateSelected(){
+    const originals=selectionEntities();if(!originals.length)return;
+    const before=JSON.stringify(project),idMap=new Map();
+    const copies=originals.map(e=>{const cp=deep(e);cp.id=uid(e.kind);cp.name=e.name+' 复制';cp.x+=40;cp.y+=40;idMap.set(e.id,cp.id);return cp;});
+    const linkedCopies=level().connections.filter(c=>idMap.has(c.from)&&idMap.has(c.to))
+      .map(c=>({...deep(c),id:uid('link'),from:idMap.get(c.from),to:idMap.get(c.to)}));
+    level().entities.push(...copies);level().connections.push(...linkedCopies);
+    setSelection(copies.map(e=>e.id),copies[0].id);
+    remember(before);renderInspector();render();toast(`已复制 ${copies.length} 个对象${linkedCopies.length?`及 ${linkedCopies.length} 条内部连接`:''}`);
+  }
+  function undo(){if(!undoStack.length)return;redoStack.push(JSON.stringify(project));project=normalizeProject(JSON.parse(undoStack.pop()));activeIndex=clamp(activeIndex,0,project.levels.length-1);refreshSelection();save();renderTabs();renderInspector();render();}
+  function redo(){if(!redoStack.length)return;undoStack.push(JSON.stringify(project));project=normalizeProject(JSON.parse(redoStack.pop()));activeIndex=clamp(activeIndex,0,project.levels.length-1);refreshSelection();save();renderTabs();renderInspector();render();}
+
+
+  function updateShowcaseHud(){
+    const l=level(),m=PRESENTATION_META[l.name]||{num:String(activeIndex+1).padStart(2,'0'),focus:'LEVEL DESIGN',difficulty:'—',desc:'Final confirmed 2D gameplay layout'};
+    $('hudKicker').textContent=`Level ${m.num}`;
+    $('hudTitle').textContent=(l.name||'Untitled Level').replace(/^Level\s+\d+\s+—\s+/i,'');
+    $('hudDesc').textContent=m.desc;
+    $('hudFocus').textContent=m.focus.replace(/\b\w/g,ch=>ch.toUpperCase()).replace(/([A-Z])([A-Z]+)/g,(whole,first,rest)=>first+rest.toLowerCase());
+    $('hudDifficulty').textContent=`Difficulty: ${m.difficulty}`;
+  }
+  function clearDemoPointer(){
+    const id=pointer?.pointerId;pointer=null;spaceDown=false;
+    viewport.classList.remove('dragging','box-selecting');canvas.style.cursor='';
+    if(id!=null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);
+  }
+  function enterDemo(){
+    if(demoLevel||pointer)return;
+    demoReturn={showcase:showcaseMode,scale,offsetX,offsetY,tool,ids:[...selectedIds],primary:selectedId};
+    demoLevel=deep(level());
+    showcaseMode=true;
+    document.body.classList.add('showcase','demo');
+    hoverWorld=null;routeStart=null;linkStart=null;spaceDown=false;
+    requestAnimationFrame(()=>{if(demoLevel){resizeCanvas();fitView();}});
+  }
+  function exitDemo(){
+    if(!demoLevel)return;
+    clearDemoPointer();
+    const previous=demoReturn;demoLevel=null;demoReturn=null;
+    showcaseMode=previous.showcase;
+    document.body.classList.remove('demo');
+    document.body.classList.toggle('showcase',showcaseMode);
+    setSelection(previous.ids,previous.primary);
+    setTool(previous.tool);renderInspector();
+    requestAnimationFrame(()=>{if(!demoLevel){scale=previous.scale;offsetX=previous.offsetX;offsetY=previous.offsetY;updateZoom();resizeCanvas();}});
+  }
+  function resetDemo(){if(demoLevel){clearDemoPointer();demoLevel=deep(level());render();}}
+  function demoHit(pt){
+    // Match the rendering order: interactive objects above terrain; pits last.
+    const visible=demoLevel.entities.filter(e=>!ROUTES.has(e.kind)&&e.kind!=='note');
+    const ordered=[...visible.filter(e=>e.kind==='pit'),...visible.filter(e=>FLOOR_TYPES.has(e.kind)&&e.kind!=='pit'),...visible.filter(e=>!FLOOR_TYPES.has(e.kind))];
+    for(let i=ordered.length-1;i>=0;i--){
+      const e=ordered[i],b=entityBounds(e),pad=4/scale;
+      const right=e.kind==='checkpoint'?Math.max(b.x+b.w,e.x+e.w*1.5):b.x+b.w;
+      if(pt.x>=b.x-pad&&pt.x<=right+pad&&pt.y>=b.y-pad&&pt.y<=b.y+b.h+pad)return e;
+    }
+    return null;
+  }
+  function setShowcase(on){
+    showcaseMode=!!on;
+    document.body.classList.toggle('showcase',showcaseMode);
+    const b=$('btnShowcase');
+    if(b)b.innerHTML=showcaseMode?'✎ <span>编辑模式</span>':'◈ <span>展示模式</span>';
+    setSelection([]);routeStart=null;linkStart=null;
+    tool=showcaseMode?'pan':'select';
+    viewport.classList.toggle('panning',showcaseMode);
+    viewport.classList.toggle('selecting',!showcaseMode);
+    document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
+    updateShowcaseHud();
+    requestAnimationFrame(()=>{resizeCanvas();fitView();});
+  }
+  function toggleFullscreen(){
+    if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  function renderPalette(){const holder=$('paletteGroups');holder.innerHTML='';for(const group of PALETTE){const section=document.createElement('section');section.innerHTML=`<div class="group-title"><span>${esc(group.name)}</span><small>${group.items.length} ITEMS</small></div><div class="asset-list"></div>`;const list=section.querySelector('.asset-list');for(const [kind,name,symbol] of group.items){const b=document.createElement('button');b.type='button';b.className='asset';b.dataset.kind=kind;b.draggable=true;b.innerHTML=`<div class="swatch" style="color:${DEF[kind].color}">${symbol}</div><span class="asset-name">${esc(name)}</span>`;b.title=`点击或拖动放置 ${name}`;b.addEventListener('click',()=>setTool(ROUTES.has(kind)?kind:`place:${kind}`));b.addEventListener('dragstart',ev=>{ev.dataTransfer.effectAllowed='copy';ev.dataTransfer.setData('application/x-magnetic-kind',kind);ev.dataTransfer.setData('text/plain',kind);});list.appendChild(b);}holder.appendChild(section);}$('assetCount').textContent=Object.keys(DEF).length;}
+  function renderTabs(){const h=$('levelTabs');h.innerHTML='';project.levels.forEach((l,i)=>{const b=document.createElement('button');b.className='level-tab'+(i===activeIndex?' active':'');b.textContent=`${String(i+1).padStart(2,'0')}  ${l.name}`;b.title=l.name;b.addEventListener('click',()=>switchLevel(i));h.appendChild(b);});$('levelChip').textContent=`LEVEL ${String(activeIndex+1).padStart(2,'0')} · ${level().name.toUpperCase()}`;$('worldChip').textContent=`${level().world.width} × ${level().world.height} px`;$('storyTitle').textContent=level().name;$('storyText').textContent=level().notes||'暂无说明；可在未选择物体时编辑关卡设计意图。';updateShowcaseHud();}
+  function switchLevel(i){if(demoLevel)return;activeIndex=i;setSelection([]);routeStart=null;linkStart=null;setTool(showcaseMode?'pan':'select');renderTabs();renderInspector();updateButtons();fitView();}
+  function field(key,labelText,value,type='text',options=null){
+    const k=esc(key),label=esc(labelText);let control;
+    if(type==='select'){control=`<select data-field="${k}">${options.map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;}
+    else if(type==='checkbox'){control=`<label class="check-label"><input type="checkbox" data-field="${k}" ${value?'checked':''}/> 启用</label>`;}
+    else if(type==='textarea'){control=`<textarea data-field="${k}" rows="3">${esc(value)}</textarea>`;}
+    else control=`<input data-field="${k}" type="${type==='number'?'number':'text'}" value="${esc(value)}" ${type==='number'?'step="any"':''}/>`;
+    return `<div class="field"><label>${label}</label>${control}</div>`;
+  }
+  const propertyFields={
+    elevator:[['travelX','水平移动量 X','number'],['travelY','垂直移动量 Y（负数向上）','number'],['speed','移动速度 px/s','number'],['activation','供电模式','select',[{value:'while_pressed',label:'持续按压才运行'},{value:'toggle',label:'触发后切换'},{value:'automatic',label:'自动往返'}]]],
+    retractable_bridge:[['startsExtended','初始展开','checkbox'],['retractsWithoutPower','断电时收起','checkbox'],['retractionX','收缩位置的 X 偏移','number']],
+    magnet_anchor:[['range','磁力作用半径 px','number'],['pole','磁极','select',[{value:'N',label:'N'},{value:'S',label:'S'}]],['fixed','固定在场景','checkbox']],
+    metal_crate:[['mass','相对质量','number'],['railBound','受轨道约束','checkbox'],['magnetic','受磁力影响','checkbox']],
+    magnetic_guard:[['mass','相对质量','number'],['patrolDistance','向右巡逻距离 px','number'],['range','磁力作用半径 px','number'],['canBePushedOff','可被推下平台','checkbox']],
+    pressure_plate:[['triggerBy','触发条件','select',[{value:'any_weight',label:'任何有重量的物体'},{value:'metal_only',label:'仅金属物体'},{value:'player_only',label:'仅玩家'}]],['activation','触发模式','select',[{value:'continuous',label:'持续受压'},{value:'latching',label:'触发一次后锁定'}]]],
+    gate:[['startsOpen','初始开启','checkbox']],
+    player_start:[['energyCharges','磁力能量格数','number']],
+    checkpoint:[['restoresEnergy','恢复磁力能量','checkbox']],
+    collectible:[['score','奖励分数','number'],['optional','可选收集','checkbox']],
+    pit:[['hazard','危险类型','select',[{value:'fall',label:'坠落重试'},{value:'damage',label:'受到伤害'}]]],
+    platform:[['solid','可碰撞','checkbox']],
+    oneway:[['solid','可碰撞','checkbox']],
+    wall:[['solid','可碰撞','checkbox']],
+    rail:[['axis','运动方向','select',[{value:'horizontal',label:'水平'},{value:'vertical',label:'垂直'}]]],
+    note:[['text','注释正文','textarea']]
+  };
+  function renderInspector(){
+    const h=$('inspectorBody'),e=selected();
+    if(selectedIds.size>1){
+      const chosen=selectionEntities();
+      h.innerHTML=`<div class="inspector-title"><div class="inspector-icon">▣</div><div><strong>已选择 ${chosen.length} 个对象</strong><small>批量选择 / 整组移动</small></div></div>
+        <div class="field-section"><h3>批量操作</h3><p class="field-note">拖动任一被选中的对象，整组会保持相对位置一起移动。Shift + 点击可增加或移除选中对象。</p>
+        <button class="outline-btn" id="inspectorDuplicate">⧉ 复制整组（包含组内机关连接）</button>
+        <button class="outline-btn" id="inspectorDelete" style="margin-top:9px;color:#ffc3ca;border-color:#754552">删除整组</button>
+        <button class="outline-btn" id="inspectorClear" style="margin-top:9px">取消选择</button></div>
+        <div class="field-section"><h3>已选对象</h3>${chosen.map(x=>`<div class="inspector-link"><span>${esc(x.name)}</span><small>${esc(x.kind)}</small></div>`).join('')}</div>`;
+      h.querySelector('#inspectorDuplicate').addEventListener('click',duplicateSelected);
+      h.querySelector('#inspectorDelete').addEventListener('click',removeSelected);
+      h.querySelector('#inspectorClear').addEventListener('click',()=>{setSelection([]);renderInspector();render();});
+      return;
+    }
+    if(!e){h.innerHTML=`<div class="no-selection"><div class="empty-icon">⌖</div><strong>选择一个物体</strong><p>点击画布里的平台、磁铁、升降梯或守卫，设置它的坐标、运动与机关属性。<br/>当前未选择对象，可编辑下面的关卡设置。</p></div><div class="field-section"><h3>关卡设置</h3>${field('level.name','关卡名称',level().name)}<div class="field-row">${field('world.width','世界宽度',level().world.width,'number')}${field('world.height','世界高度',level().world.height,'number')}</div>${field('world.grid','网格间距',level().world.grid,'number')}${field('level.notes','关卡设计意图',level().notes,'textarea')}</div><div class="field-section"><h3>项目</h3>${field('project.title','游戏名称',project.project.title||'Magnetic Momentum')}${field('rules.magnetCharges','默认磁力能量格',project.rules.magnetCharges??3,'number')}</div>`;bindFields(h);return;}
+    const icon=PALETTE.flatMap(g=>g.items).find(x=>x[0]===e.kind)?.[2]||'▣';const df=DEF[e.kind];
+    let html=`<div class="inspector-title"><div class="inspector-icon" style="color:${df.color}">${icon}</div><div><strong>${esc(e.name)}</strong><small>${esc(e.kind)} · ${esc(e.id)}</small></div></div>`;
+    html+=`<div class="field-section"><h3>基本信息</h3>${field('entity.name','显示名称',e.name)}<div class="field-row">${field('entity.x','X 坐标',e.x,'number')}${field('entity.y','Y 坐标',e.y,'number')}</div>`;
+    html+=ROUTES.has(e.kind)?`<div class="field-row">${field('entity.w','终点相对 X',e.w,'number')}${field('entity.h','终点相对 Y',e.h,'number')}</div>`:`<div class="field-row">${field('entity.w','宽度 W',e.w,'number')}${field('entity.h','高度 H',e.h,'number')}</div>`;
+    html+='</div>';
+    const custom=propertyFields[e.kind]||[];
+    if(custom.length){html+='<div class="field-section"><h3>专属属性</h3>';for(const [key,labelText,type,opts] of custom)html+=field('property.'+key,labelText,e.properties[key]??'',type,opts);html+='</div>';}
+    html+=`<div class="field-section"><h3>设计备注</h3>${field('entity.notes','目的 / 关键解法说明',e.notes,'textarea')}</div>`;
+    const involved=level().connections.filter(c=>c.from===e.id||c.to===e.id);
+    html+='<div class="field-section"><h3>机关连接</h3>';
+    if(involved.length)for(const c of involved){const from=entityById(c.from),to=entityById(c.to);html+=`<div class="inspector-link"><span>${esc(from?.name||c.from)} → ${esc(to?.name||c.to)}</span><button class="tiny-danger" data-remove-link="${esc(c.id)}" title="移除连接">×</button></div>`;}
+    else html+='<p class="field-note">暂无连接。点击上方「连接机关」，先选压力板，再选门或升降梯。</p>';
+    html+='</div>';
+    html+='<div class="field-section"><button class="outline-btn" id="inspectorDuplicate">⧉ 复制该对象</button><button class="outline-btn" id="inspectorDelete" style="margin-top:9px;color:#ffc3ca;border-color:#754552">删除该对象</button></div>';
+    h.innerHTML=html;bindFields(h);
+    h.querySelector('#inspectorDuplicate')?.addEventListener('click',duplicateSelected);
+    h.querySelector('#inspectorDelete')?.addEventListener('click',removeSelected);
+    h.querySelectorAll('[data-remove-link]').forEach(b=>b.addEventListener('click',()=>{const before=JSON.stringify(project);level().connections=level().connections.filter(c=>c.id!==b.dataset.removeLink);remember(before);renderInspector();render();}));
+  }
+  function bindFields(root){root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('change',()=>{
+    const key=el.dataset.field,parts=key.split('.'),before=JSON.stringify(project),value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;
+    let dest;
+    if(parts[0]==='entity'){dest=selected();if(!dest)return;dest[parts[1]]=value;}
+    else if(parts[0]==='property'){dest=selected();if(!dest)return;dest.properties[parts[1]]=value;}
+    else if(parts[0]==='world'){dest=level().world;dest[parts[1]]=Math.max(parts[1]==='grid'?10:100,Number(value)||10);}
+    else if(parts[0]==='level'){level()[parts[1]]=value;}
+    else if(parts[0]==='project'){project.project[parts[1]]=value;}
+    else if(parts[0]==='rules'){project.rules[parts[1]]=value;}
+    if(dest&&parts[0]==='entity'&&['w','h'].includes(parts[1])&&!ROUTES.has(dest.kind))dest[parts[1]]=Math.max(12,Number(value)||12);
+    remember(before);renderTabs();renderInspector();render();
+  }));}
+
+  function pointerDown(ev){
+    if(ev.button!==0&&ev.button!==1)return;
+    ev.preventDefault();const pt=worldAt(ev.clientX,ev.clientY);hoverWorld=pt;
+    if(demoLevel){
+      if(pointer)return;
+      const hit=spaceDown||ev.button===1?null:demoHit(pt);
+      pointer=hit?{mode:'demo-move',pointerId:ev.pointerId,entity:hit,startX:pt.x,startY:pt.y,x:hit.x,y:hit.y}:{mode:'demo-pan',pointerId:ev.pointerId,screenX:ev.clientX,screenY:ev.clientY,ox:offsetX,oy:offsetY};
+      canvas.style.cursor='grabbing';viewport.classList.add('dragging');canvas.setPointerCapture(ev.pointerId);return;
+    }
+    const forcedPan=showcaseMode||tool==='pan'||spaceDown||ev.button===1;
+    if(forcedPan){pointer={mode:'pan',screenX:ev.clientX,screenY:ev.clientY,ox:offsetX,oy:offsetY};viewport.classList.add('dragging');canvas.setPointerCapture(ev.pointerId);return;}
+    if(tool.startsWith('place:')){place(tool.slice(6),pt);return;}
+    if(ROUTES.has(tool)){
+      if(!routeStart){routeStart={x:snap(pt.x),y:snap(pt.y)};toast('路线起点已设置，请点击终点');}
+      else{const before=JSON.stringify(project);const x2=snap(pt.x),y2=snap(pt.y);if(Math.hypot(x2-routeStart.x,y2-routeStart.y)>10){const e=add(level(),tool,routeStart.x,routeStart.y,x2-routeStart.x,y2-routeStart.y);setSelection([e.id],e.id);remember(before);renderInspector();toast('路线标记已添加');}routeStart=null;}render();return;
+    }
+    const hit=hitTest(pt);
+    if(tool==='erase'){if(hit){setSelection([hit.id],hit.id);removeSelected();}return;}
+    if(tool==='link'){
+      if(!hit){linkStart=null;toast('请选择需要连接的对象');return;}
+      if(!linkStart){linkStart=hit.id;setSelection([hit.id],hit.id);toast('已选触发源，现在点击目标机关');}
+      else if(hit.id!==linkStart){const before=JSON.stringify(project);if(!level().connections.some(c=>c.from===linkStart&&c.to===hit.id)){level().connections.push({id:uid('link'),from:linkStart,to:hit.id,action:'activate'});remember(before);toast('机关连接已创建');}else toast('这条连接已经存在');linkStart=null;setSelection([hit.id],hit.id);}renderInspector();render();return;
+    }
+    const additive=ev.shiftKey||ev.ctrlKey||ev.metaKey;
+    if(additive&&hit){
+      const ids=new Set(selectedIds);
+      if(ids.has(hit.id))ids.delete(hit.id);else ids.add(hit.id);
+      setSelection(ids,ids.has(hit.id)?hit.id:null);
+      renderInspector();render();return;
+    }
+    const active=selected(),resizing=selectedIds.size===1&&hit?.id===selectedId&&active&&handleAt(pt,active);
+    if(resizing){pointer={mode:'resize',id:active.id,startX:pt.x,startY:pt.y,initial:deep(active),before:JSON.stringify(project)};canvas.setPointerCapture(ev.pointerId);return;}
+    if(hit){
+      if(!selectedIds.has(hit.id))setSelection([hit.id],hit.id);
+      const initials=selectionEntities().map(e=>({id:e.id,x:e.x,y:e.y}));
+      pointer={mode:'move',startX:pt.x,startY:pt.y,initials,before:JSON.stringify(project)};
+      renderInspector();canvas.setPointerCapture(ev.pointerId);
+    }else{
+      const initialIds=additive?[...selectedIds]:[];
+      if(!additive)setSelection([]);
+      pointer={mode:'marquee',startX:pt.x,startY:pt.y,current:pt,initialIds,additive,screenX:ev.clientX,screenY:ev.clientY};
+      viewport.classList.add('box-selecting');
+      renderInspector();canvas.setPointerCapture(ev.pointerId);
+    }
+    render();
+  }
+
+  function pointerMove(ev){
+    const pt=worldAt(ev.clientX,ev.clientY);hoverWorld=pt;
+    if(demoLevel){
+      if(pointer&&pointer.pointerId===ev.pointerId){
+        if(pointer.mode==='demo-move'){pointer.entity.x=pointer.x+pt.x-pointer.startX;pointer.entity.y=pointer.y+pt.y-pointer.startY;}
+        else if(pointer.mode==='demo-pan'){offsetX=pointer.ox+ev.clientX-pointer.screenX;offsetY=pointer.oy+ev.clientY-pointer.screenY;}
+        render();
+      }else if(!pointer){canvas.style.cursor=spaceDown?'grab':demoHit(pt)?'grab':'default';}
+      return;
+    }
+    $('coords').textContent=`X ${Math.round(pt.x).toString().padStart(4,'0')} · Y ${Math.round(pt.y).toString().padStart(4,'0')}`;
+    if(pointer?.mode==='pan'){
+      offsetX=pointer.ox+ev.clientX-pointer.screenX;offsetY=pointer.oy+ev.clientY-pointer.screenY;
+    }else if(pointer?.mode==='move'){
+      const dx=pt.x-pointer.startX,dy=pt.y-pointer.startY,group=pointer.initials.length>1;
+      const ddx=group&&snapEnabled?snap(dx):dx,ddy=group&&snapEnabled?snap(dy):dy;
+      for(const initial of pointer.initials){
+        const e=entityById(initial.id);
+        if(e){e.x=group?Math.round(initial.x+ddx):snap(initial.x+dx);e.y=group?Math.round(initial.y+ddy):snap(initial.y+dy);}
+      }
+    }else if(pointer?.mode==='resize'){
+      const e=entityById(pointer.id);
+      if(e){const dx=pt.x-pointer.startX,dy=pt.y-pointer.startY;
+        if(ROUTES.has(e.kind)){e.w=snap(pointer.initial.w+dx);e.h=snap(pointer.initial.h+dy);}
+        else{e.w=Math.max(20,snap(pointer.initial.w+dx));e.h=Math.max(20,snap(pointer.initial.h+dy));}
+      }
+    }else if(pointer?.mode==='marquee'){
+      pointer.current=pt;
+      const rect=marqueeRect({x:pointer.startX,y:pointer.startY},pt);
+      const matched=level().entities.filter(e=>selectableEntity(e)&&intersectsMarquee(e,rect)).map(e=>e.id);
+      setSelection(new Set([...pointer.initialIds,...matched]));
+    }
+    render();
+  }
+
+  function pointerUp(ev){
+    if(!pointer)return;
+    if(demoLevel){if(pointer.pointerId===ev.pointerId){clearDemoPointer();canvas.style.cursor='';render();}return;}
+    if(pointer.mode==='move'||pointer.mode==='resize')remember(pointer.before);
+    if(pointer.mode==='marquee'){
+      const barelyMoved=Math.hypot(ev.clientX-pointer.screenX,ev.clientY-pointer.screenY)<5;
+      if(barelyMoved)setSelection(pointer.initialIds);
+    }
+    const wasPan=pointer.mode==='pan';
+    pointer=null;viewport.classList.remove('dragging','box-selecting');
+    if(canvas.hasPointerCapture?.(ev.pointerId))canvas.releasePointerCapture(ev.pointerId);
+    if(!wasPan)renderInspector();
+    render();
+  }
+
+  function exported(){return {...deep(project),exportInfo:{generatedAt:new Date().toISOString(),coordinateSystem:{origin:'top-left',xDirection:'right',yDirection:'down',unit:'px',position:'entity top-left; w/h dimensions; route w/h are destination offsets'},meaning:'Each level has entities and directed connections. Elevator travelX/travelY offset is its movement from base position. No physics simulation is implied.'}};}
+  function download(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+  function projectFilename(){return (project.project.title||'Magnetic-Momentum').replace(/[^a-z0-9\u4e00-\u9fa5_-]+/gi,'-').slice(0,42)||'Magnetic-Momentum';}
+  function showExport(){const payload=exported();$('jsonPreview').textContent=JSON.stringify(payload,null,2).slice(0,19000)+('\n... 展示前 19000 字符，下载文件包含全部内容');$('exportMeta').innerHTML=`<span>${payload.levels.length} 个关卡</span><span>${payload.levels.reduce((s,l)=>s+l.entities.length,0)} 个物体</span><span>${payload.levels.reduce((s,l)=>s+l.connections.length,0)} 条机关连接</span>`;$('exportDialog').showModal();}
+  async function copyText(value){try{await navigator.clipboard.writeText(value);toast('已复制到剪贴板');}catch(e){toast('复制失败，请使用 JSON 下载');}}
+  function downloadJson(){download(projectFilename()+'-layout.json',JSON.stringify(exported(),null,2),'application/json;charset=utf-8');toast('已下载 JSON，可发给 ChatGPT 继续设计');}
+  function downloadPng(){const l=level(),ratio=Math.min(1.8,5200/l.world.width),c=document.createElement('canvas');c.width=Math.round(l.world.width*ratio);c.height=Math.round(l.world.height*ratio);const prev=showcaseMode;showcaseMode=true;drawScene(c.getContext('2d'),c.width,c.height,l,{sc:ratio,ox:0,oy:0,dpr:1,grid:false,labels:false,selection:false});showcaseMode=prev;c.toBlob(blob=>{if(blob){download(`${projectFilename()}-L${activeIndex+1}.png`,blob,'image/png');toast('已导出当前关卡 PNG');}},'image/png');}
+  function summary(){const l=level();const rows=l.entities.map(e=>`- ${e.kind} (${e.name}) id=${e.id}: x=${e.x},y=${e.y},w=${e.w},h=${e.h}; props=${JSON.stringify(e.properties)}`);const links=l.connections.map(c=>`- ${c.from} -> ${c.to} (${c.action})`);return `Game: ${project.project.title}\nLevel: ${l.name}\nWorld: ${l.world.width} x ${l.world.height}px, grid=${l.world.grid}px\nDesign intention: ${l.notes}\nObjects:\n${rows.join('\n')}\nConnections:\n${links.join('\n')||'(none)'}\nPlease examine this layout for solvability, shortcuts, softlocks, difficulty progression and possible improvements.`;}
+
+  // Always remap imported object IDs and their connections. This keeps repeated imports independent.
+  function appendLevels(incomingLevels,suffix='导入'){
+    const existingNames=new Set(project.levels.map(l=>l.name));
+    for(const source of incomingLevels){
+      const copy=deep(source),base=copy.name||'Untitled Level';
+      if(existingNames.has(copy.name)){
+        let num=1,name;
+        do{name=`${base} (${suffix}${num===1?'':` ${num}`})`;num++;}while(existingNames.has(name));
+        copy.name=name;
+      }
+      existingNames.add(copy.name);
+      copy.id=uid('level');
+      const idMap=new Map();
+      copy.entities=copy.entities.map(e=>{const newId=uid(e.kind);idMap.set(e.id,newId);return {...e,id:newId};});
+      copy.connections=copy.connections.filter(c=>idMap.has(c.from)&&idMap.has(c.to))
+        .map(c=>({...c,id:uid('link'),from:idMap.get(c.from),to:idMap.get(c.to)}));
+      project.levels.push(copy);
+    }
+    return incomingLevels.length;
+  }
+
+  function finishImport(){
+    if(!pendingImport)return;
+    const mode=document.querySelector('input[name="importMode"]:checked')?.value||'append';
+    if(mode==='replace'&&!confirm('确认替换整个项目？所有当前关卡会被导入文件替换。建议先导出当前项目 JSON 备份。'))return;
+    const before=JSON.stringify(project),count=pendingImport.levels.length;
+    if(mode==='append'){
+      const oldLength=project.levels.length;
+      appendLevels(pendingImport.levels);
+      activeIndex=oldLength;
+    }else{
+      project=pendingImport;
+      activeIndex=0;
+    }
+    pendingImport=null;setSelection([]);undoStack.push(before);if(undoStack.length>75)undoStack.shift();redoStack=[];
+    save();updateButtons();$('importDialog').close();setTool('select');renderTabs();renderInspector();fitView();
+    toast(mode==='append'?`已追加 ${count} 关，原有关卡保持不变`:`已恢复 ${count} 关的完整项目`);
+  }
+
+  function cloneCurrentLevel(){
+    const before=JSON.stringify(project),newIndex=project.levels.length;
+    appendLevels([level()],'副本');
+    remember(before);switchLevel(newIndex);toast('已复制为独立关卡，可放心尝试新布局');
+  }
+
+  function bindUI(){
+    document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+    $('btnUndo').addEventListener('click',undo);$('btnRedo').addEventListener('click',redo);$('btnDuplicate').addEventListener('click',duplicateSelected);$('btnDelete').addEventListener('click',removeSelected);
+    $('btnZoomIn').addEventListener('click',()=>zoomAt(1.25));$('btnZoomOut').addEventListener('click',()=>zoomAt(.8));$('btnFit').addEventListener('click',fitView);
+    $('snapToggle').addEventListener('change',e=>snapEnabled=e.target.checked);$('gridToggle').addEventListener('change',e=>{gridEnabled=e.target.checked;render();});$('annotationToggle').addEventListener('change',e=>{showAnnotations=e.target.checked;render();});
+    $('btnShowcase').addEventListener('click',()=>setShowcase(!showcaseMode));$('btnFullscreen').addEventListener('click',toggleFullscreen);
+    $('btnDemo').addEventListener('click',enterDemo);$('demoExit').addEventListener('click',exitDemo);
+    $('demoReset').addEventListener('click',resetDemo);$('demoFit').addEventListener('click',fitView);$('demoFullscreen').addEventListener('click',toggleFullscreen);
+    $('btnAddLevel').addEventListener('click',()=>{const before=JSON.stringify(project),idx=project.levels.length+1;project.levels.push(makeLevel(uid('level'),`New Level ${idx}`));remember(before);switchLevel(project.levels.length-1);toast('已创建空白关卡');});
+    $('btnCloneLevel').addEventListener('click',cloneCurrentLevel);
+    $('btnResetLevel').addEventListener('click',()=>{if(!confirm(`重置「${level().name}」？本关当前修改将被覆盖。可立即使用撤销恢复。`))return;const before=JSON.stringify(project);const base=JSON.parse(baseState).levels.find(l=>l.id===level().id);project.levels[activeIndex]=base||makeLevel(level().id,level().name,level().world.width,level().world.height);setSelection([]);remember(before);renderTabs();renderInspector();fitView();toast('本关已重置');});
+    $('btnDeleteLevel').addEventListener('click',()=>{if(project.levels.length<=1){toast('至少需要保留一个关卡');return;}if(!confirm(`删除「${level().name}」？可以立即使用撤销恢复。`))return;const before=JSON.stringify(project);project.levels.splice(activeIndex,1);activeIndex=clamp(activeIndex,0,project.levels.length-1);setSelection([]);remember(before);switchLevel(activeIndex);toast('已删除当前关卡，可使用撤销恢复');});
+    $('btnExportJson').addEventListener('click',showExport);$('closeExport').addEventListener('click',()=>$('exportDialog').close());$('btnDownloadJson').addEventListener('click',downloadJson);$('btnCopyJson').addEventListener('click',()=>copyText(JSON.stringify(exported(),null,2)));
+    $('btnExportPng').addEventListener('click',downloadPng);$('btnCopySummary').addEventListener('click',()=>copyText(summary()));
+    $('btnImport').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',async ev=>{
+      const f=ev.target.files?.[0];if(!f)return;
+      try{
+        pendingImport=normalizeProject(JSON.parse(await f.text()));
+        const count=pendingImport.levels.length,objects=pendingImport.levels.reduce((n,l)=>n+l.entities.length,0);
+        $('importMeta').innerHTML=`<span>${count} 个关卡</span><span>${objects} 个物体</span><span>现有 ${project.levels.length} 关保留</span>`;
+        document.querySelector('input[name="importMode"][value="append"]').checked=true;
+        $('importDialog').showModal();
+      }catch(e){pendingImport=null;toast('导入失败：'+e.message);}
+      ev.target.value='';
+    });
+    $('closeImport').addEventListener('click',()=>$('importDialog').close());
+    $('cancelImport').addEventListener('click',()=>$('importDialog').close());
+    $('confirmImport').addEventListener('click',finishImport);
+    $('importDialog').addEventListener('close',()=>pendingImport=null);
+    canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);
+    canvas.addEventListener('wheel',ev=>{
+      ev.preventDefault();if(pointer)return;
+      const r=canvas.getBoundingClientRect(),unit=ev.deltaMode===1?16:ev.deltaMode===2?canvasHeight:1;
+      if(ev.ctrlKey||ev.metaKey){
+        // Use the actual gesture delta, not a fixed 12% jump per event.
+        const factor=Math.exp(clamp(-ev.deltaY*unit*.0018,-.07,.07));
+        zoomAt(factor,ev.clientX-r.left,ev.clientY-r.top);
+      }else{offsetX-=ev.deltaX*unit;offsetY-=ev.deltaY*unit;render();}
+    },{passive:false});
+    canvas.addEventListener('lostpointercapture',ev=>{if(demoLevel&&pointer?.pointerId===ev.pointerId){clearDemoPointer();render();}});
+    viewport.addEventListener('dragover',ev=>{ev.preventDefault();ev.dataTransfer.dropEffect='copy';});
+    viewport.addEventListener('drop',ev=>{ev.preventDefault();if(demoLevel)return;const k=ev.dataTransfer.getData('application/x-magnetic-kind')||ev.dataTransfer.getData('text/plain');if(DEF[k]){if(ROUTES.has(k))setTool(k);else place(k,worldAt(ev.clientX,ev.clientY));}});
+    document.addEventListener('keydown',ev=>{
+      if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||$('exportDialog').open||$('importDialog').open||$('syncDialog').open)return;
+      if(demoLevel){
+        const key=ev.key.toLowerCase();
+        if(ev.code==='Space'){spaceDown=true;ev.preventDefault();}
+        else if(ev.key==='Escape'||key==='d'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();exitDemo();}
+        else if(key==='r'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();resetDemo();}
+        else if(key==='f'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();fitView();}
+        else if(ev.ctrlKey||ev.metaKey||['Delete','Backspace'].includes(ev.key)){ev.preventDefault();}
+        return;
+      }
+      if(ev.code==='Space'){spaceDown=true;ev.preventDefault();return;}
+      if(ev.key.toLowerCase()==='d'&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();enterDemo();return;}
+      if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();downloadJson();return;}
+      if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();ev.shiftKey?redo():undo();return;}
+      if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();redo();return;}
+      if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='d'){ev.preventDefault();duplicateSelected();return;}
+      if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='a'&&!showcaseMode){ev.preventDefault();setSelection(level().entities.filter(selectableEntity).map(e=>e.id));renderInspector();render();return;}
+      if(['Delete','Backspace'].includes(ev.key)){ev.preventDefault();removeSelected();return;}
+      if(ev.key==='Escape'||ev.key.toLowerCase()==='v'){setTool('select');return;}
+      if(ev.key.toLowerCase()==='h')setTool('pan');
+      if(ev.key.toLowerCase()==='f')fitView();
+      if(ev.key.toLowerCase()==='p'){ev.preventDefault();setShowcase(!showcaseMode);}
+    });
+    document.addEventListener('keyup',ev=>{if(ev.code==='Space')spaceDown=false;});
+    window.addEventListener('blur',()=>{spaceDown=false;if(demoLevel&&pointer){clearDemoPointer();render();}});
+    window.addEventListener('resize',resizeCanvas);
+    $('exportDialog').addEventListener('click',ev=>{if(ev.target===$('exportDialog'))$('exportDialog').close();});
+  }
+
+  try{await bootShared();}catch(e){status('读取布局失败，请刷新页面重试');$('viewport').innerHTML='<p style="padding:25px">共享布局暂时无法加载，请刷新重试。</p>';return;}
+  renderPalette();bindUI();bindShared();renderTabs();renderInspector();updateButtons();setTool('select');setShowcase(true);
+  requestAnimationFrame(()=>{resizeCanvas();fitView();});
+  window.MagneticLevelStudio={getProject:()=>deep(project),getExport:exported,selectLevel:switchLevel,fitView};
+})();
+
+</script>
+</body>
+</html>
