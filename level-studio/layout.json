@@ -2013,8 +2013,8 @@
           "id": "checkpoint_mwbgodbq_z",
           "kind": "checkpoint",
           "name": "检查点 复制",
-          "x": 1640,
-          "y": 640,
+          "x": 1620,
+          "y": 660,
           "w": 38,
           "h": 100,
           "properties": {
@@ -2151,8 +2151,8 @@
           "id": "checkpoint_mwbhzu8p_1c",
           "kind": "checkpoint",
           "name": "检查点",
-          "x": 2280,
-          "y": 560,
+          "x": 2240,
+          "y": 580,
           "w": 38,
           "h": 100,
           "properties": {
